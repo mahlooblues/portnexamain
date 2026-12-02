@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      PortNexa East Africa | Connecting Maritime Operations to the Future
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #f3f6f8;
+        --surface: #fff;
+        --ink: #062b46;
+        --muted: #486273;
+        --line: #cfdbe2;
+        --accent: #087e91;
+        --ai: #fff;
+        --deep: #062b46;
+        --di: #eaf4f7;
+        --hi: #46d7d0;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #04192a;
+          --surface: #0a3350;
+          --ink: #eaf4f7;
+          --muted: #9fbbc8;
+          --line: #1b4966;
+          --accent: #46d7d0;
+          --ai: #062b46;
+          --deep: #031321;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #04192a;
+        --surface: #0a3350;
+        --ink: #eaf4f7;
+        --muted: #9fbbc8;
+        --line: #1b4966;
+        --accent: #46d7d0;
+        --ai: #062b46;
+        --deep: #031321;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        height: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 16.5px/1.6 "IBM Plex Sans",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Archivo, "Arial Narrow", Arial, sans-serif;
+        line-height: 1.12;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--hi);
+        outline-offset: 2px;
+      }
+      .w {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 5;
+        background: var(--deep);
+        color: var(--di);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 58px;
+      }
+      .logo {
+        font:
+          800 20px Archivo,
+          Arial,
+          sans-serif;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .logo b {
+        color: var(--hi);
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        flex: 1;
+        scrollbar-width: none;
+      }
+      nav a {
+        padding: 8px 11px;
+        font-size: 14px;
+        text-decoration: none;
+        color: #b9d3dd;
+        white-space: nowrap;
+        border-radius: 4px;
+      }
+      nav a:hover,
+      nav a[aria-current] {
+        color: #fff;
+        background: rgba(70, 215, 208, 0.16);
+      }
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--ai);
+        font:
+          700 15px Archivo,
+          Arial,
+          sans-serif;
+        padding: 12px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        border: 2px solid var(--accent);
+      }
+      .btn.o {
+        background: transparent;
+        color: inherit;
+        border-color: currentColor;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      .hero {
+        background: var(--deep);
+        color: var(--di);
+        padding: 60px 0 44px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 90px;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0 60px,
+          rgba(70, 215, 208, 0.08) 60px 120px
+        );
+      }
+      .hero h1 {
+        font-size: clamp(34px, 7vw, 64px);
+        font-weight: 800;
+        max-width: 17ch;
+        letter-spacing: -0.02em;
+      }
+      .hero p {
+        max-width: 56ch;
+        color: #b9d3dd;
+        font-size: 18px;
+        margin: 18px 0 0;
+      }
+      .hero .btn {
+        color: #062b46;
+        background: var(--hi);
+        border-color: var(--hi);
+      }
+      .hero .btn.o {
+        color: #fff;
+        background: transparent;
+        border-color: #fff;
+      }
+      .eyebrow {
+        font:
+          500 13px "IBM Plex Sans",
+          sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--hi);
+        margin-bottom: 12px;
+      }
+      section.s {
+        padding: 52px 0;
+      }
+      .alt {
+        background: var(--surface);
+      }
+      h2 {
+        font-size: clamp(26px, 4.5vw, 38px);
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        font-size: 19px;
+        margin-bottom: 6px;
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 62ch;
+        margin: 0 0 28px;
+      }
+      .g {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 16px;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      @media (max-width: 760px) {
+        .g2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .c {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 22px;
+      }
+      .alt .c {
+        background: var(--bg);
+      }
+      .c.t {
+        border-top: 5px solid var(--accent);
+      }
+      .c p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .c ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .ic {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: var(--ai);
+        display: grid;
+        place-items: center;
+        font:
+          800 15px Archivo,
+          sans-serif;
+        margin-bottom: 12px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .tags li {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 14.5px;
+        background: var(--surface);
+      }
+      .note {
+        border-left: 4px solid var(--accent);
+        padding: 10px 16px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 15px;
+        margin: 20px 0;
+      }
+      .tw {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 560px;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--deep);
+        color: var(--di);
+        font-weight: 500;
+      }
+      .kp {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .kp div {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 14px;
+      }
+      .kp b {
+        display: block;
+        font:
+          800 26px Archivo,
+          sans-serif;
+        color: var(--accent);
+      }
+      .kp span {
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .bars div {
+        display: grid;
+        grid-template-columns: 110px 1fr 46px;
+        gap: 10px;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .bars i {
+        display: block;
+        height: 12px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--hi));
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 500;
+        background: rgba(8, 126, 145, 0.15);
+        color: var(--accent);
+      }
+      .deep {
+        background: var(--deep);
+        color: var(--di);
+      }
+      .deep .lead,
+      .deep p {
+        color: #b9d3dd;
+      }
+      .deep .btn {
+        color: #062b46;
+        background: var(--hi);
+        border-color: var(--hi);
+      }
+      .deep .btn.o {
+        color: #fff;
+        background: transparent;
+        border-color: #fff;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 20px;
+        margin: 0;
+      }
+      dt {
+        color: #9fbbc8;
+      }
+      dd {
+        margin: 0;
+      }
+      footer {
+        background: var(--deep);
+        color: #9fbbc8;
+        padding: 28px 0;
+        font-size: 14px;
+      }
+      footer a {
+        color: var(--di);
+      }
+      .wa {
+        background: #25d366 !important;
+        border-color: #25d366 !important;
+        color: #062b46 !important;
+      }
+      .wafab {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 6;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        main > [data-page] {
+          animation: f 0.3s ease;
+        }
+        @keyframes f {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="w bar">
+        <a class="logo" href="#home">Port<b>Nexa</b> East Africa</a>
+        <nav id="nav" aria-label="Main">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#marine">Marine Services</a><a href="#digital">Digital</a
+          ><a href="#hr">HR</a><a href="#tally">Smart Tally</a
+          ><a href="#irregularity">Irregularities</a
+          ><a href="#industries">Industries</a
+          ><a href="#values">Vision &amp; Values</a
+          ><a href="#whatsapp">WhatsApp</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div data-page="home">
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">
+              Maritime services · Logistics · Digital transformation
+            </div>
+            <h1>Connecting Maritime Operations to the Future.</h1>
+            <p>
+              PortNexa East Africa pairs hands-on marine services with
+              enterprise software, so every vessel, container and worker is
+              accounted for. Headquartered in Mombasa, Kenya.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#contact">Request a Marine Service</a
+              ><a class="btn o" href="#contact">Request a Product Demo</a>
+            </div>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <h2>Two divisions. One partner.</h2>
+            <p class="lead">Use us on the quay, in the system, or both.</p>
+            <div class="g2">
+              <div class="c t">
+                <h3>PortNexa Marine Services</h3>
+                <p>
+                  Port agency, husbandry, bunkering coordination, crew changes,
+                  provisions, spares, towing, freight and cargo surveying for
+                  vessels calling at Mombasa.
+                </p>
+                <div class="cta">
+                  <a class="btn" href="#marine">View services</a>
+                </div>
+              </div>
+              <div class="c t">
+                <h3>PortNexa Digital</h3>
+                <p>
+                  HR &amp; Workforce Management, Smart Tally and Irregularity
+                  Reporting, built for ports, agencies, terminals and logistics
+                  companies.
+                </p>
+                <div class="cta">
+                  <a class="btn" href="#digital">Explore products</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="s alt">
+          <div class="w">
+            <h2>Why PortNexa</h2>
+            <div class="g">
+              <div class="c">
+                <div class="ic">1</div>
+                <h3>Accountability</h3>
+                <p>
+                  Every record, report and exception has a reference and an
+                  owner.
+                </p>
+              </div>
+              <div class="c">
+                <div class="ic">2</div>
+                <h3>Built for Kenya</h3>
+                <p>
+                  M-Pesa, Kenyan payroll structures and Android-first access.
+                </p>
+              </div>
+              <div class="c">
+                <div class="ic">3</div>
+                <h3>Port-practical</h3>
+                <p>Designed by a working port operations professional.</p>
+              </div>
+              <div class="c">
+                <div class="ic">4</div>
+                <h3>Transparent</h3>
+                <p>Owners and principals see what was done and what it cost.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="about" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">About</div>
+            <h1>About PortNexa</h1>
+            <p>A Mombasa-based maritime services and technology company.</p>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w g2">
+            <div>
+              <h2>Who we are</h2>
+              <p>
+                PortNexa East Africa provides port services and smart port
+                software to vessel owners, principals, shipping lines, agencies,
+                terminals and shift-based businesses. We reduce paperwork,
+                shorten delays and make operations fully traceable.
+              </p>
+              <p>
+                Our two divisions, Marine Services and Digital, give clients one
+                partner for what happens on the quay and what is recorded in the
+                system.
+              </p>
+            </div>
+            <div class="c t">
+              <h3>Company details</h3>
+              <dl style="color: var(--muted)">
+                <dt>Head office</dt>
+                <dd>Mombasa, Kenya</dd>
+                <dt>Founder</dt>
+                <dd>Kiborek Reuben</dd>
+                <dt>Telephone</dt>
+                <dd>0708 913 358</dd>
+                <dt>Email</dt>
+                <dd>info@portnexa.co.ke</dd>
+                <dt>Website</dt>
+                <dd>www.portnexa.co.ke</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="marine" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">Division A</div>
+            <h1>PortNexa Marine Services</h1>
+            <p>
+              On-the-ground support for vessels calling at Mombasa, protecting
+              the owner’s interests and keeping costs clear.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#contact">Request a Marine Service</a>
+            </div>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <div class="g">
+              <div class="c t">
+                <h3>Port agency</h3>
+                <p>Port call coordination from arrival to departure.</p>
+              </div>
+              <div class="c t">
+                <h3>Vessel husbandry</h3>
+                <p>Crew welfare, deliveries, documents and shore-side needs.</p>
+              </div>
+              <div class="c t">
+                <h3>Bunkering coordination</h3>
+                <p>Fuel supply arranged with clear scheduling.</p>
+              </div>
+              <div class="c t">
+                <h3>Crew changes &amp; transport</h3>
+                <p>Joiners and leavers with travel and clearance support.</p>
+              </div>
+              <div class="c t">
+                <h3>Ship provisions</h3>
+                <p>Fresh and dry stores delivered on time.</p>
+              </div>
+              <div class="c t">
+                <h3>Ship spares</h3>
+                <p>Procurement, clearance and delivery of spares.</p>
+              </div>
+              <div class="c t">
+                <h3>Tugs &amp; towing</h3>
+                <p>Coordination of tugs and marine support.</p>
+              </div>
+              <div class="c t">
+                <h3>Hull inspection &amp; cleaning</h3>
+                <p>Diver and inspection services arranged on request.</p>
+              </div>
+              <div class="c t">
+                <h3>Freight forwarding</h3>
+                <p>Cargo forwarding and handling through Mombasa.</p>
+              </div>
+              <div class="c t">
+                <h3>Warehousing &amp; storage</h3>
+                <p>Secure storage for cargo, spares and equipment.</p>
+              </div>
+              <div class="c t">
+                <h3>Port operations coordination</h3>
+                <p>
+                  Liaison across terminals, authorities and service providers.
+                </p>
+              </div>
+              <div class="c t">
+                <h3>Cargo surveying &amp; tallying</h3>
+                <p>Independent tally and condition reporting.</p>
+              </div>
+            </div>
+            <h3 style="margin: 34px 0 12px">Who we serve</h3>
+            <ul class="tags">
+              <li>Vessel owners &amp; principals</li>
+              <li>Shipping lines</li>
+              <li>Port agencies</li>
+              <li>Terminals &amp; depots</li>
+              <li>Freight forwarders</li>
+              <li>Marine service providers</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="digital" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">Division B</div>
+            <h1>PortNexa Digital</h1>
+            <p>Three flagship products for port and workforce operations.</p>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <div class="g">
+              <div class="c t">
+                <h3>HR &amp; Workforce Management</h3>
+                <p>
+                  A full human capital platform, from recruitment to retirement,
+                  with Kenyan payroll and port-ready shift rosters.
+                </p>
+                <div class="cta">
+                  <a class="btn" href="#hr">Explore PortNexa HR</a>
+                </div>
+              </div>
+              <div class="c t">
+                <h3>Smart Tally</h3>
+                <p>
+                  Digital cargo tally with container capture, discrepancies and
+                  photo evidence.
+                </p>
+                <div class="cta">
+                  <a class="btn" href="#tally">Explore Smart Tally</a>
+                </div>
+              </div>
+              <div class="c t">
+                <h3>Irregularity Reporting</h3>
+                <p>
+                  Incident and discrepancy management with assignment,
+                  escalation and resolution.
+                </p>
+                <div class="cta">
+                  <a class="btn" href="#irregularity">Explore reporting</a>
+                </div>
+              </div>
+            </div>
+            <h2 style="margin-top: 44px">Platform status</h2>
+            <div class="g2">
+              <div class="c">
+                <h3>This website</h3>
+                <p>
+                  Functional frontend demonstrations with clearly labelled
+                  sample data. No live customer data is processed here.
+                </p>
+              </div>
+              <div class="c">
+                <h3>Production architecture (planned)</h3>
+                <ul>
+                  <li>
+                    Supabase or equivalent: authentication, Postgres, secure
+                    file storage, backups
+                  </li>
+                  <li>
+                    Row-level security and multi-tenant isolation per company
+                  </li>
+                  <li>Role-based access, audit logs, input validation</li>
+                  <li>No privileged keys in frontend code</li>
+                </ul>
+              </div>
+            </div>
+            <div class="note">
+              No integrations with KRA, iTax, NSSF, SHIF, banks, biometric
+              devices, KPA or KenTrade are claimed. Any integration will be
+              announced only after it is built and tested.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="hr" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">PortNexa Digital</div>
+            <h1>PortNexa HR &amp; Workforce</h1>
+            <p>
+              An enterprise human capital platform for ports, agencies,
+              terminals, warehouses and logistics companies. The complete
+              employee lifecycle in one system.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#contact">Request a Product Demo</a>
+            </div>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <h2>Dashboard preview</h2>
+            <p class="lead">Sample data for demonstration only.</p>
+            <div class="kp">
+              <div><b>248</b><span>Total employees</span></div>
+              <div><b>236</b><span>Active</span></div>
+              <div><b>7</b><span>New hires</span></div>
+              <div><b>3</b><span>Exits</span></div>
+              <div><b>2.1%</b><span>Absenteeism</span></div>
+              <div><b>412</b><span>Overtime hours</span></div>
+            </div>
+            <div class="c">
+              <h3>Attendance by department (sample)</h3>
+              <div class="bars">
+                <div>Gates<i style="width: 96%"></i><span>96%</span></div>
+                <div>Yard<i style="width: 93%"></i><span>93%</span></div>
+                <div>Operations<i style="width: 97%"></i><span>97%</span></div>
+                <div>Finance<i style="width: 99%"></i><span>99%</span></div>
+                <div>Warehouse<i style="width: 91%"></i><span>91%</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="s alt">
+          <div class="w">
+            <h2>Eleven modules</h2>
+            <div class="g">
+              <div class="c t">
+                <h3>A. Recruitment &amp; ATS</h3>
+                <ul>
+                  <li>Vacancies and online applications</li>
+                  <li>Candidate profiles and CVs</li>
+                  <li>Pipeline, interviews, evaluation</li>
+                  <li>Approvals and onboarding</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>B. Core HR</h3>
+                <ul>
+                  <li>Employee database and digital files</li>
+                  <li>Contracts, departments, designations</li>
+                  <li>Reporting lines, transfers, promotions</li>
+                  <li>Exits and document management</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>C. Attendance</h3>
+                <ul>
+                  <li>Clock-in and clock-out, timesheets</li>
+                  <li>Late arrivals, absenteeism, overtime</li>
+                  <li>Attendance reports</li>
+                  <li>Biometric integration readiness</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>D. Shifts &amp; Workforce</h3>
+                <ul>
+                  <li>Rotational rosters, departmental scheduling</li>
+                  <li>Shift swaps and approvals</li>
+                  <li>Overtime allocation, duty handovers</li>
+                  <li>Availability and supervisor dashboards</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>E. Leave</h3>
+                <ul>
+                  <li>Annual, sick, maternity, paternity, emergency</li>
+                  <li>Applications and approval workflows</li>
+                  <li>Balances and leave calendars</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>F. Payroll (Kenya)</h3>
+                <ul>
+                  <li>Salary structures, allowances, bonuses</li>
+                  <li>Overtime, advances, loan deductions</li>
+                  <li>PAYE, NSSF, SHIF, Housing Levy</li>
+                  <li>Payslips and payroll reports</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>G. Self-Service Portal</h3>
+                <ul>
+                  <li>Profile, attendance, rosters</li>
+                  <li>Leave applications and payslips</li>
+                  <li>HR requests, advances, loans</li>
+                  <li>Company announcements</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>H. Performance</h3>
+                <ul>
+                  <li>KPIs and targets</li>
+                  <li>Appraisals and supervisor assessments</li>
+                  <li>Development plans</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>I. Training</h3>
+                <ul>
+                  <li>Training records and schedules</li>
+                  <li>Certifications and skills inventory</li>
+                  <li>Competency assessments</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>J. Loans &amp; Advances</h3>
+                <ul>
+                  <li>Requests and approvals</li>
+                  <li>Repayment schedules</li>
+                  <li>Automatic payroll deductions and balances</li>
+                </ul>
+              </div>
+              <div class="c t">
+                <h3>K. HR Analytics</h3>
+                <ul>
+                  <li>Headcount, hires, exits</li>
+                  <li>Attendance and absenteeism</li>
+                  <li>Payroll and overtime cost, leave use</li>
+                </ul>
+              </div>
+            </div>
+            <div class="note">
+              Statutory deductions are configurable rules with effective dates
+              and admin controls. Rates are never hardcoded, and each client
+              must verify them against current official guidance.
+            </div>
+          </div>
+        </section>
+        <section class="s">
+          <div class="w">
+            <h2>Role-based access</h2>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Role</th>
+                  <th>Scope</th>
+                </tr>
+                <tr>
+                  <td>Super Administrator</td>
+                  <td>
+                    Manages client companies, subscriptions, administrators and
+                    platform usage
+                  </td>
+                </tr>
+                <tr>
+                  <td>Company Administrator</td>
+                  <td>
+                    Configures one organisation, branches, departments and users
+                  </td>
+                </tr>
+                <tr>
+                  <td>HR Manager</td>
+                  <td>
+                    Recruitment, employee records, leave, performance, training
+                  </td>
+                </tr>
+                <tr>
+                  <td>Payroll Officer</td>
+                  <td>Salary structures, payroll runs, payslips, deductions</td>
+                </tr>
+                <tr>
+                  <td>Department Manager</td>
+                  <td>Department approvals, rosters and reports</td>
+                </tr>
+                <tr>
+                  <td>Supervisor</td>
+                  <td>Shift rosters, attendance and team requests</td>
+                </tr>
+                <tr>
+                  <td>Employee</td>
+                  <td>Own profile, leave, payslips and requests</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="tally" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">PortNexa Digital</div>
+            <h1>Smart Tally</h1>
+            <p>
+              A digital cargo tally platform for import and export operations.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#contact">Request a Product Demo</a>
+            </div>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <h2>Features</h2>
+            <ul class="tags">
+              <li>Vessel and voyage records</li>
+              <li>Container number capture</li>
+              <li>Import and export</li>
+              <li>Loading and discharge</li>
+              <li>Container condition reports</li>
+              <li>Cargo discrepancies</li>
+              <li>Photo evidence</li>
+              <li>Tally sheets</li>
+              <li>Excel import and export</li>
+              <li>Daily summaries</li>
+            </ul>
+            <h3 style="margin: 32px 0 10px">
+              Tally sheet preview (sample data)
+            </h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Container</th>
+                  <th>Size/Type</th>
+                  <th>Operation</th>
+                  <th>Condition</th>
+                  <th>Status</th>
+                </tr>
+                <tr>
+                  <td>SAMP 100001 1</td>
+                  <td>40HC</td>
+                  <td>Discharge</td>
+                  <td>Sound</td>
+                  <td><span class="pill">Received</span></td>
+                </tr>
+                <tr>
+                  <td>SAMP 100002 7</td>
+                  <td>20GP</td>
+                  <td>Discharge</td>
+                  <td>Dented</td>
+                  <td><span class="pill">Flagged</span></td>
+                </tr>
+                <tr>
+                  <td>SAMP 100003 4</td>
+                  <td>40HC</td>
+                  <td>Loading</td>
+                  <td>Sound</td>
+                  <td><span class="pill">Pending</span></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="irregularity" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">PortNexa Digital</div>
+            <h1>Irregularity Reporting</h1>
+            <p>
+              Operational incident and discrepancy management, from first report
+              to resolution.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#contact">Request a Product Demo</a>
+            </div>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <h2>What it covers</h2>
+            <ul class="tags">
+              <li>Short-landed cargo</li>
+              <li>Over-landed cargo</li>
+              <li>Damaged containers</li>
+              <li>Missing cargo</li>
+              <li>Incorrect container information</li>
+              <li>Incident descriptions</li>
+              <li>Photo evidence</li>
+              <li>Assigned responsibility</li>
+              <li>Investigation status</li>
+              <li>Escalation workflows</li>
+              <li>Resolution tracking</li>
+              <li>Management reports</li>
+            </ul>
+            <h3 style="margin: 32px 0 10px">Register preview (sample data)</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Reference</th>
+                  <th>Type</th>
+                  <th>Assigned to</th>
+                  <th>Status</th>
+                </tr>
+                <tr>
+                  <td>SAMPLE-0001</td>
+                  <td>Damaged container</td>
+                  <td>Yard supervisor</td>
+                  <td><span class="pill">Investigating</span></td>
+                </tr>
+                <tr>
+                  <td>SAMPLE-0002</td>
+                  <td>Short-landed cargo</td>
+                  <td>Operations manager</td>
+                  <td><span class="pill">Escalated</span></td>
+                </tr>
+                <tr>
+                  <td>SAMPLE-0003</td>
+                  <td>Incorrect container info</td>
+                  <td>Documentation</td>
+                  <td><span class="pill">Resolved</span></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="industries" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">Industries</div>
+            <h1>Industries We Serve</h1>
+            <p>Operations that run on shifts, schedules and containers.</p>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <div class="g">
+              <div class="c t">
+                <h3>Ports &amp; terminals</h3>
+                <p>Workforce rosters, tally and irregularity control.</p>
+              </div>
+              <div class="c t">
+                <h3>Shipping lines &amp; agencies</h3>
+                <p>Port call support and transparent reporting.</p>
+              </div>
+              <div class="c t">
+                <h3>Container depots &amp; warehouses</h3>
+                <p>Storage, tally and staff scheduling.</p>
+              </div>
+              <div class="c t">
+                <h3>Freight &amp; logistics</h3>
+                <p>Forwarding, tracking and HR for large teams.</p>
+              </div>
+              <div class="c t">
+                <h3>Marine service providers</h3>
+                <p>Coordination and records for service delivery.</p>
+              </div>
+              <div class="c t">
+                <h3>Shift-based businesses</h3>
+                <p>Security, hospitality and manufacturing teams.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="values" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">Vision &amp; Values</div>
+            <h1>What drives us</h1>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w g2">
+            <div class="c t">
+              <h3>Vision</h3>
+              <p>
+                To be East Africa’s most trusted partner for smarter, more
+                transparent port operations.
+              </p>
+            </div>
+            <div class="c t">
+              <h3>Mission</h3>
+              <p>
+                To combine hands-on marine services with practical software, so
+                every vessel, container and worker is accounted for, and every
+                problem reaches the right person quickly.
+              </p>
+            </div>
+          </div>
+          <div class="w">
+            <h2 style="margin-top: 40px">Core values</h2>
+            <div class="g">
+              <div class="c">
+                <h3>Accountability</h3>
+                <p>Every action is recorded and owned.</p>
+              </div>
+              <div class="c">
+                <h3>Integrity</h3>
+                <p>Honest reporting and clear costs.</p>
+              </div>
+              <div class="c">
+                <h3>Reliability</h3>
+                <p>We deliver what we promise.</p>
+              </div>
+              <div class="c">
+                <h3>Practical Innovation</h3>
+                <p>Tools that fit how ports work.</p>
+              </div>
+              <div class="c">
+                <h3>Safety and Welfare</h3>
+                <p>We care for crews, workers and cargo.</p>
+              </div>
+              <div class="c">
+                <h3>Partnership</h3>
+                <p>Your goals are our goals.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="contact" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">Contact</div>
+            <h1>Contact Our Team</h1>
+            <p>
+              Tell us about your vessel, your operation or your workforce, and
+              we will respond promptly.
+            </p>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w g2">
+            <div class="c t">
+              <h3>Get in touch</h3>
+              <div class="cta" style="margin-top: 14px">
+                <a
+                  class="btn"
+                  href="mailto:info@portnexa.co.ke?subject=Marine%20service%20request"
+                  >Request a Marine Service</a
+                ><a
+                  class="btn o"
+                  href="mailto:info@portnexa.co.ke?subject=Consultation%20booking"
+                  >Book a Consultation</a
+                ><a
+                  class="btn o"
+                  href="mailto:info@portnexa.co.ke?subject=Product%20demo%20request"
+                  >Request a Product Demo</a
+                ><a
+                  class="btn wa"
+                  href="https://wa.me/254708913358"
+                  rel="noopener"
+                  >Chat on WhatsApp</a
+                >
+              </div>
+            </div>
+            <div class="c deep">
+              <dl>
+                <dt>Office</dt>
+                <dd>Mombasa, Kenya</dd>
+                <dt>Telephone</dt>
+                <dd><a href="tel:+254708913358">0708 913 358</a></dd>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a>
+                </dd>
+                <dt>Website</dt>
+                <dd>www.portnexa.co.ke</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div data-page="whatsapp" hidden>
+        <div class="hero">
+          <div class="w">
+            <div class="eyebrow">WhatsApp</div>
+            <h1>Chat with PortNexa on WhatsApp</h1>
+            <p>
+              Message our team directly for marine service requests,
+              consultations and product demos. Tap a button and your message is
+              ready to send.
+            </p>
+            <div class="cta">
+              <a
+                class="btn wa"
+                href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20ask%20about%20your%20services."
+                rel="noopener"
+                >Start a chat</a
+              >
+            </div>
+          </div>
+        </div>
+        <section class="s">
+          <div class="w">
+            <h2>How can we help?</h2>
+            <div class="g">
+              <div class="c t">
+                <h3>Request a Marine Service</h3>
+                <p>
+                  Port agency, husbandry, bunkering, crew change, provisions and
+                  more.
+                </p>
+                <div class="cta">
+                  <a
+                    class="btn wa"
+                    href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20request%20a%20marine%20service.%0AVessel%3A%20%0AETA%3A%20%0AService%20needed%3A%20"
+                    rel="noopener"
+                    >Message us</a
+                  >
+                </div>
+              </div>
+              <div class="c t">
+                <h3>Book a Consultation</h3>
+                <p>Talk through your operation, workforce or vessel needs.</p>
+                <div class="cta">
+                  <a
+                    class="btn wa"
+                    href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20book%20a%20consultation."
+                    rel="noopener"
+                    >Message us</a
+                  >
+                </div>
+              </div>
+              <div class="c t">
+                <h3>Request a Product Demo</h3>
+                <p>
+                  HR &amp; Workforce, Smart Tally or Irregularity Reporting.
+                </p>
+                <div class="cta">
+                  <a
+                    class="btn wa"
+                    href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20a%20product%20demo.%0AProduct%3A%20"
+                    rel="noopener"
+                    >Message us</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="note">
+              WhatsApp number: +254 708 913 358. Please do not send passwords,
+              ID numbers or bank details over chat.
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <a
+      class="btn wa wafab"
+      href="https://wa.me/254708913358"
+      rel="noopener"
+      aria-label="Chat with PortNexa on WhatsApp"
+      >WhatsApp</a
+    >
+    <footer>
+      <div class="w">
+        © 2026 PortNexa East Africa · Mombasa, Kenya ·
+        <a href="tel:+254708913358">0708 913 358</a> ·
+        <a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var pages = [].slice.call(document.querySelectorAll("[data-page]")),
+          links = [].slice.call(document.querySelectorAll("#nav a"));
+        function r() {
+          var h = location.hash.replace("#", "") || "home",
+            p =
+              pages.filter(function (x) {
+                return x.dataset.page === h;
+              })[0] || pages[0];
+          pages.forEach(function (x) {
+            x.hidden = x !== p;
+          });
+          links.forEach(function (a) {
+            if (a.getAttribute("href") === "#" + p.dataset.page) {
+              a.setAttribute("aria-current", "page");
+              a.scrollIntoView({ block: "nearest", inline: "center" });
+            } else a.removeAttribute("aria-current");
+          });
+          window.scrollTo(0, 0);
+        }
+        window.addEventListener("hashchange", r);
+        r();
+      })();
+    </script>
+  </body>
+</html>
