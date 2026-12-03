@@ -1,1333 +1,262 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>
-      PortNexa East Africa | Connecting Maritime Operations to the Future
-    </title>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap"
-    />
-    <style>
-      :root {
-        --bg: #f3f6f8;
-        --surface: #fff;
-        --ink: #062b46;
-        --muted: #486273;
-        --line: #cfdbe2;
-        --accent: #087e91;
-        --ai: #fff;
-        --deep: #062b46;
-        --di: #eaf4f7;
-        --hi: #46d7d0;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #04192a;
-          --surface: #0a3350;
-          --ink: #eaf4f7;
-          --muted: #9fbbc8;
-          --line: #1b4966;
-          --accent: #46d7d0;
-          --ai: #062b46;
-          --deep: #031321;
-          color-scheme: dark;
-        }
-      }
-      :root[data-theme="dark"] {
-        --bg: #04192a;
-        --surface: #0a3350;
-        --ink: #eaf4f7;
-        --muted: #9fbbc8;
-        --line: #1b4966;
-        --accent: #46d7d0;
-        --ai: #062b46;
-        --deep: #031321;
-        color-scheme: dark;
-      }
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
-        height: auto;
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          400 16.5px/1.6 "IBM Plex Sans",
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          sans-serif;
-      }
-      h1,
-      h2,
-      h3 {
-        font-family: Archivo, "Arial Narrow", Arial, sans-serif;
-        line-height: 1.12;
-        margin: 0;
-      }
-      a {
-        color: inherit;
-      }
-      :focus-visible {
-        outline: 3px solid var(--hi);
-        outline-offset: 2px;
-      }
-      .w {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
-      header {
-        position: sticky;
-        top: env(safe-area-inset-top, 0px);
-        z-index: 5;
-        background: var(--deep);
-        color: var(--di);
-      }
-      .bar {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        height: 58px;
-      }
-      .logo {
-        font:
-          800 20px Archivo,
-          Arial,
-          sans-serif;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .logo b {
-        color: var(--hi);
-      }
-      nav {
-        display: flex;
-        gap: 4px;
-        overflow-x: auto;
-        flex: 1;
-        scrollbar-width: none;
-      }
-      nav a {
-        padding: 8px 11px;
-        font-size: 14px;
-        text-decoration: none;
-        color: #b9d3dd;
-        white-space: nowrap;
-        border-radius: 4px;
-      }
-      nav a:hover,
-      nav a[aria-current] {
-        color: #fff;
-        background: rgba(70, 215, 208, 0.16);
-      }
-      .btn {
-        display: inline-block;
-        background: var(--accent);
-        color: var(--ai);
-        font:
-          700 15px Archivo,
-          Arial,
-          sans-serif;
-        padding: 12px 20px;
-        border-radius: 4px;
-        text-decoration: none;
-        border: 2px solid var(--accent);
-      }
-      .btn.o {
-        background: transparent;
-        color: inherit;
-        border-color: currentColor;
-      }
-      .cta {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-top: 24px;
-      }
-      .hero {
-        background: var(--deep);
-        color: var(--di);
-        padding: 60px 0 44px;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 90px;
-        background: repeating-linear-gradient(
-          90deg,
-          transparent 0 60px,
-          rgba(70, 215, 208, 0.08) 60px 120px
-        );
-      }
-      .hero h1 {
-        font-size: clamp(34px, 7vw, 64px);
-        font-weight: 800;
-        max-width: 17ch;
-        letter-spacing: -0.02em;
-      }
-      .hero p {
-        max-width: 56ch;
-        color: #b9d3dd;
-        font-size: 18px;
-        margin: 18px 0 0;
-      }
-      .hero .btn {
-        color: #062b46;
-        background: var(--hi);
-        border-color: var(--hi);
-      }
-      .hero .btn.o {
-        color: #fff;
-        background: transparent;
-        border-color: #fff;
-      }
-      .eyebrow {
-        font:
-          500 13px "IBM Plex Sans",
-          sans-serif;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--hi);
-        margin-bottom: 12px;
-      }
-      section.s {
-        padding: 52px 0;
-      }
-      .alt {
-        background: var(--surface);
-      }
-      h2 {
-        font-size: clamp(26px, 4.5vw, 38px);
-        font-weight: 800;
-        margin-bottom: 10px;
-        letter-spacing: -0.01em;
-      }
-      h3 {
-        font-size: 19px;
-        margin-bottom: 6px;
-      }
-      .lead {
-        color: var(--muted);
-        max-width: 62ch;
-        margin: 0 0 28px;
-      }
-      .g {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 16px;
-      }
-      .g2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-      }
-      @media (max-width: 760px) {
-        .g2 {
-          grid-template-columns: 1fr;
-        }
-      }
-      .c {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 22px;
-      }
-      .alt .c {
-        background: var(--bg);
-      }
-      .c.t {
-        border-top: 5px solid var(--accent);
-      }
-      .c p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 15.5px;
-      }
-      .c ul {
-        margin: 8px 0 0;
-        padding-left: 18px;
-        color: var(--muted);
-        font-size: 15px;
-      }
-      .ic {
-        width: 34px;
-        height: 34px;
-        border-radius: 6px;
-        background: var(--accent);
-        color: var(--ai);
-        display: grid;
-        place-items: center;
-        font:
-          800 15px Archivo,
-          sans-serif;
-        margin-bottom: 12px;
-      }
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 0;
-        margin: 0;
-        list-style: none;
-      }
-      .tags li {
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 5px 13px;
-        font-size: 14.5px;
-        background: var(--surface);
-      }
-      .note {
-        border-left: 4px solid var(--accent);
-        padding: 10px 16px;
-        background: var(--surface);
-        color: var(--muted);
-        font-size: 15px;
-        margin: 20px 0;
-      }
-      .tw {
-        overflow-x: auto;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        background: var(--surface);
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        min-width: 560px;
-        font-size: 14.5px;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 10px 14px;
-        border-bottom: 1px solid var(--line);
-      }
-      th {
-        background: var(--deep);
-        color: var(--di);
-        font-weight: 500;
-      }
-      .kp {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-      .kp div {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 14px;
-      }
-      .kp b {
-        display: block;
-        font:
-          800 26px Archivo,
-          sans-serif;
-        color: var(--accent);
-      }
-      .kp span {
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-      .bars div {
-        display: grid;
-        grid-template-columns: 110px 1fr 46px;
-        gap: 10px;
-        align-items: center;
-        margin: 8px 0;
-        font-size: 14px;
-      }
-      .bars i {
-        display: block;
-        height: 12px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, var(--accent), var(--hi));
-      }
-      .pill {
-        display: inline-block;
-        padding: 2px 10px;
-        border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 500;
-        background: rgba(8, 126, 145, 0.15);
-        color: var(--accent);
-      }
-      .deep {
-        background: var(--deep);
-        color: var(--di);
-      }
-      .deep .lead,
-      .deep p {
-        color: #b9d3dd;
-      }
-      .deep .btn {
-        color: #062b46;
-        background: var(--hi);
-        border-color: var(--hi);
-      }
-      .deep .btn.o {
-        color: #fff;
-        background: transparent;
-        border-color: #fff;
-      }
-      dl {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 8px 20px;
-        margin: 0;
-      }
-      dt {
-        color: #9fbbc8;
-      }
-      dd {
-        margin: 0;
-      }
-      footer {
-        background: var(--deep);
-        color: #9fbbc8;
-        padding: 28px 0;
-        font-size: 14px;
-      }
-      footer a {
-        color: var(--di);
-      }
-      .wa {
-        background: #25d366 !important;
-        border-color: #25d366 !important;
-        color: #062b46 !important;
-      }
-      .wafab {
-        position: fixed;
-        right: 16px;
-        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-        z-index: 6;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      }
-      [hidden] {
-        display: none !important;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        main > [data-page] {
-          animation: f 0.3s ease;
-        }
-        @keyframes f {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="w bar">
-        <a class="logo" href="#home">Port<b>Nexa</b> East Africa</a>
-        <nav id="nav" aria-label="Main">
-          <a href="#home">Home</a><a href="#about">About</a
-          ><a href="#marine">Marine Services</a><a href="#digital">Digital</a
-          ><a href="#hr">HR</a><a href="#tally">Smart Tally</a
-          ><a href="#irregularity">Irregularities</a
-          ><a href="#industries">Industries</a
-          ><a href="#values">Vision &amp; Values</a
-          ><a href="#whatsapp">WhatsApp</a><a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <div data-page="home">
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">
-              Maritime services · Logistics · Digital transformation
-            </div>
-            <h1>Connecting Maritime Operations to the Future.</h1>
-            <p>
-              PortNexa East Africa pairs hands-on marine services with
-              enterprise software, so every vessel, container and worker is
-              accounted for. Headquartered in Mombasa, Kenya.
-            </p>
-            <div class="cta">
-              <a class="btn" href="#contact">Request a Marine Service</a
-              ><a class="btn o" href="#contact">Request a Product Demo</a>
-            </div>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <h2>Two divisions. One partner.</h2>
-            <p class="lead">Use us on the quay, in the system, or both.</p>
-            <div class="g2">
-              <div class="c t">
-                <h3>PortNexa Marine Services</h3>
-                <p>
-                  Port agency, husbandry, bunkering coordination, crew changes,
-                  provisions, spares, towing, freight and cargo surveying for
-                  vessels calling at Mombasa.
-                </p>
-                <div class="cta">
-                  <a class="btn" href="#marine">View services</a>
-                </div>
-              </div>
-              <div class="c t">
-                <h3>PortNexa Digital</h3>
-                <p>
-                  HR &amp; Workforce Management, Smart Tally and Irregularity
-                  Reporting, built for ports, agencies, terminals and logistics
-                  companies.
-                </p>
-                <div class="cta">
-                  <a class="btn" href="#digital">Explore products</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="s alt">
-          <div class="w">
-            <h2>Why PortNexa</h2>
-            <div class="g">
-              <div class="c">
-                <div class="ic">1</div>
-                <h3>Accountability</h3>
-                <p>
-                  Every record, report and exception has a reference and an
-                  owner.
-                </p>
-              </div>
-              <div class="c">
-                <div class="ic">2</div>
-                <h3>Built for Kenya</h3>
-                <p>
-                  M-Pesa, Kenyan payroll structures and Android-first access.
-                </p>
-              </div>
-              <div class="c">
-                <div class="ic">3</div>
-                <h3>Port-practical</h3>
-                <p>Designed by a working port operations professional.</p>
-              </div>
-              <div class="c">
-                <div class="ic">4</div>
-                <h3>Transparent</h3>
-                <p>Owners and principals see what was done and what it cost.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="about" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">About</div>
-            <h1>About PortNexa</h1>
-            <p>A Mombasa-based maritime services and technology company.</p>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w g2">
-            <div>
-              <h2>Who we are</h2>
-              <p>
-                PortNexa East Africa provides port services and smart port
-                software to vessel owners, principals, shipping lines, agencies,
-                terminals and shift-based businesses. We reduce paperwork,
-                shorten delays and make operations fully traceable.
-              </p>
-              <p>
-                Our two divisions, Marine Services and Digital, give clients one
-                partner for what happens on the quay and what is recorded in the
-                system.
-              </p>
-            </div>
-            <div class="c t">
-              <h3>Company details</h3>
-              <dl style="color: var(--muted)">
-                <dt>Head office</dt>
-                <dd>Mombasa, Kenya</dd>
-                <dt>Founder</dt>
-                <dd>Kiborek Reuben</dd>
-                <dt>Telephone</dt>
-                <dd>0708 913 358</dd>
-                <dt>Email</dt>
-                <dd>info@portnexa.co.ke</dd>
-                <dt>Website</dt>
-                <dd>www.portnexa.co.ke</dd>
-              </dl>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="marine" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">Division A</div>
-            <h1>PortNexa Marine Services</h1>
-            <p>
-              On-the-ground support for vessels calling at Mombasa, protecting
-              the owner’s interests and keeping costs clear.
-            </p>
-            <div class="cta">
-              <a class="btn" href="#contact">Request a Marine Service</a>
-            </div>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <div class="g">
-              <div class="c t">
-                <h3>Port agency</h3>
-                <p>Port call coordination from arrival to departure.</p>
-              </div>
-              <div class="c t">
-                <h3>Vessel husbandry</h3>
-                <p>Crew welfare, deliveries, documents and shore-side needs.</p>
-              </div>
-              <div class="c t">
-                <h3>Bunkering coordination</h3>
-                <p>Fuel supply arranged with clear scheduling.</p>
-              </div>
-              <div class="c t">
-                <h3>Crew changes &amp; transport</h3>
-                <p>Joiners and leavers with travel and clearance support.</p>
-              </div>
-              <div class="c t">
-                <h3>Ship provisions</h3>
-                <p>Fresh and dry stores delivered on time.</p>
-              </div>
-              <div class="c t">
-                <h3>Ship spares</h3>
-                <p>Procurement, clearance and delivery of spares.</p>
-              </div>
-              <div class="c t">
-                <h3>Tugs &amp; towing</h3>
-                <p>Coordination of tugs and marine support.</p>
-              </div>
-              <div class="c t">
-                <h3>Hull inspection &amp; cleaning</h3>
-                <p>Diver and inspection services arranged on request.</p>
-              </div>
-              <div class="c t">
-                <h3>Freight forwarding</h3>
-                <p>Cargo forwarding and handling through Mombasa.</p>
-              </div>
-              <div class="c t">
-                <h3>Warehousing &amp; storage</h3>
-                <p>Secure storage for cargo, spares and equipment.</p>
-              </div>
-              <div class="c t">
-                <h3>Port operations coordination</h3>
-                <p>
-                  Liaison across terminals, authorities and service providers.
-                </p>
-              </div>
-              <div class="c t">
-                <h3>Cargo surveying &amp; tallying</h3>
-                <p>Independent tally and condition reporting.</p>
-              </div>
-            </div>
-            <h3 style="margin: 34px 0 12px">Who we serve</h3>
-            <ul class="tags">
-              <li>Vessel owners &amp; principals</li>
-              <li>Shipping lines</li>
-              <li>Port agencies</li>
-              <li>Terminals &amp; depots</li>
-              <li>Freight forwarders</li>
-              <li>Marine service providers</li>
-            </ul>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="digital" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">Division B</div>
-            <h1>PortNexa Digital</h1>
-            <p>Three flagship products for port and workforce operations.</p>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <div class="g">
-              <div class="c t">
-                <h3>HR &amp; Workforce Management</h3>
-                <p>
-                  A full human capital platform, from recruitment to retirement,
-                  with Kenyan payroll and port-ready shift rosters.
-                </p>
-                <div class="cta">
-                  <a class="btn" href="#hr">Explore PortNexa HR</a>
-                </div>
-              </div>
-              <div class="c t">
-                <h3>Smart Tally</h3>
-                <p>
-                  Digital cargo tally with container capture, discrepancies and
-                  photo evidence.
-                </p>
-                <div class="cta">
-                  <a class="btn" href="#tally">Explore Smart Tally</a>
-                </div>
-              </div>
-              <div class="c t">
-                <h3>Irregularity Reporting</h3>
-                <p>
-                  Incident and discrepancy management with assignment,
-                  escalation and resolution.
-                </p>
-                <div class="cta">
-                  <a class="btn" href="#irregularity">Explore reporting</a>
-                </div>
-              </div>
-            </div>
-            <h2 style="margin-top: 44px">Platform status</h2>
-            <div class="g2">
-              <div class="c">
-                <h3>This website</h3>
-                <p>
-                  Functional frontend demonstrations with clearly labelled
-                  sample data. No live customer data is processed here.
-                </p>
-              </div>
-              <div class="c">
-                <h3>Production architecture (planned)</h3>
-                <ul>
-                  <li>
-                    Supabase or equivalent: authentication, Postgres, secure
-                    file storage, backups
-                  </li>
-                  <li>
-                    Row-level security and multi-tenant isolation per company
-                  </li>
-                  <li>Role-based access, audit logs, input validation</li>
-                  <li>No privileged keys in frontend code</li>
-                </ul>
-              </div>
-            </div>
-            <div class="note">
-              No integrations with KRA, iTax, NSSF, SHIF, banks, biometric
-              devices, KPA or KenTrade are claimed. Any integration will be
-              announced only after it is built and tested.
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="hr" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">PortNexa Digital</div>
-            <h1>PortNexa HR &amp; Workforce</h1>
-            <p>
-              An enterprise human capital platform for ports, agencies,
-              terminals, warehouses and logistics companies. The complete
-              employee lifecycle in one system.
-            </p>
-            <div class="cta">
-              <a class="btn" href="#contact">Request a Product Demo</a>
-            </div>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <h2>Dashboard preview</h2>
-            <p class="lead">Sample data for demonstration only.</p>
-            <div class="kp">
-              <div><b>248</b><span>Total employees</span></div>
-              <div><b>236</b><span>Active</span></div>
-              <div><b>7</b><span>New hires</span></div>
-              <div><b>3</b><span>Exits</span></div>
-              <div><b>2.1%</b><span>Absenteeism</span></div>
-              <div><b>412</b><span>Overtime hours</span></div>
-            </div>
-            <div class="c">
-              <h3>Attendance by department (sample)</h3>
-              <div class="bars">
-                <div>Gates<i style="width: 96%"></i><span>96%</span></div>
-                <div>Yard<i style="width: 93%"></i><span>93%</span></div>
-                <div>Operations<i style="width: 97%"></i><span>97%</span></div>
-                <div>Finance<i style="width: 99%"></i><span>99%</span></div>
-                <div>Warehouse<i style="width: 91%"></i><span>91%</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="s alt">
-          <div class="w">
-            <h2>Eleven modules</h2>
-            <div class="g">
-              <div class="c t">
-                <h3>A. Recruitment &amp; ATS</h3>
-                <ul>
-                  <li>Vacancies and online applications</li>
-                  <li>Candidate profiles and CVs</li>
-                  <li>Pipeline, interviews, evaluation</li>
-                  <li>Approvals and onboarding</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>B. Core HR</h3>
-                <ul>
-                  <li>Employee database and digital files</li>
-                  <li>Contracts, departments, designations</li>
-                  <li>Reporting lines, transfers, promotions</li>
-                  <li>Exits and document management</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>C. Attendance</h3>
-                <ul>
-                  <li>Clock-in and clock-out, timesheets</li>
-                  <li>Late arrivals, absenteeism, overtime</li>
-                  <li>Attendance reports</li>
-                  <li>Biometric integration readiness</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>D. Shifts &amp; Workforce</h3>
-                <ul>
-                  <li>Rotational rosters, departmental scheduling</li>
-                  <li>Shift swaps and approvals</li>
-                  <li>Overtime allocation, duty handovers</li>
-                  <li>Availability and supervisor dashboards</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>E. Leave</h3>
-                <ul>
-                  <li>Annual, sick, maternity, paternity, emergency</li>
-                  <li>Applications and approval workflows</li>
-                  <li>Balances and leave calendars</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>F. Payroll (Kenya)</h3>
-                <ul>
-                  <li>Salary structures, allowances, bonuses</li>
-                  <li>Overtime, advances, loan deductions</li>
-                  <li>PAYE, NSSF, SHIF, Housing Levy</li>
-                  <li>Payslips and payroll reports</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>G. Self-Service Portal</h3>
-                <ul>
-                  <li>Profile, attendance, rosters</li>
-                  <li>Leave applications and payslips</li>
-                  <li>HR requests, advances, loans</li>
-                  <li>Company announcements</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>H. Performance</h3>
-                <ul>
-                  <li>KPIs and targets</li>
-                  <li>Appraisals and supervisor assessments</li>
-                  <li>Development plans</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>I. Training</h3>
-                <ul>
-                  <li>Training records and schedules</li>
-                  <li>Certifications and skills inventory</li>
-                  <li>Competency assessments</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>J. Loans &amp; Advances</h3>
-                <ul>
-                  <li>Requests and approvals</li>
-                  <li>Repayment schedules</li>
-                  <li>Automatic payroll deductions and balances</li>
-                </ul>
-              </div>
-              <div class="c t">
-                <h3>K. HR Analytics</h3>
-                <ul>
-                  <li>Headcount, hires, exits</li>
-                  <li>Attendance and absenteeism</li>
-                  <li>Payroll and overtime cost, leave use</li>
-                </ul>
-              </div>
-            </div>
-            <div class="note">
-              Statutory deductions are configurable rules with effective dates
-              and admin controls. Rates are never hardcoded, and each client
-              must verify them against current official guidance.
-            </div>
-          </div>
-        </section>
-        <section class="s">
-          <div class="w">
-            <h2>Role-based access</h2>
-            <div class="tw">
-              <table>
-                <tr>
-                  <th>Role</th>
-                  <th>Scope</th>
-                </tr>
-                <tr>
-                  <td>Super Administrator</td>
-                  <td>
-                    Manages client companies, subscriptions, administrators and
-                    platform usage
-                  </td>
-                </tr>
-                <tr>
-                  <td>Company Administrator</td>
-                  <td>
-                    Configures one organisation, branches, departments and users
-                  </td>
-                </tr>
-                <tr>
-                  <td>HR Manager</td>
-                  <td>
-                    Recruitment, employee records, leave, performance, training
-                  </td>
-                </tr>
-                <tr>
-                  <td>Payroll Officer</td>
-                  <td>Salary structures, payroll runs, payslips, deductions</td>
-                </tr>
-                <tr>
-                  <td>Department Manager</td>
-                  <td>Department approvals, rosters and reports</td>
-                </tr>
-                <tr>
-                  <td>Supervisor</td>
-                  <td>Shift rosters, attendance and team requests</td>
-                </tr>
-                <tr>
-                  <td>Employee</td>
-                  <td>Own profile, leave, payslips and requests</td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="tally" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">PortNexa Digital</div>
-            <h1>Smart Tally</h1>
-            <p>
-              A digital cargo tally platform for import and export operations.
-            </p>
-            <div class="cta">
-              <a class="btn" href="#contact">Request a Product Demo</a>
-            </div>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <h2>Features</h2>
-            <ul class="tags">
-              <li>Vessel and voyage records</li>
-              <li>Container number capture</li>
-              <li>Import and export</li>
-              <li>Loading and discharge</li>
-              <li>Container condition reports</li>
-              <li>Cargo discrepancies</li>
-              <li>Photo evidence</li>
-              <li>Tally sheets</li>
-              <li>Excel import and export</li>
-              <li>Daily summaries</li>
-            </ul>
-            <h3 style="margin: 32px 0 10px">
-              Tally sheet preview (sample data)
-            </h3>
-            <div class="tw">
-              <table>
-                <tr>
-                  <th>Container</th>
-                  <th>Size/Type</th>
-                  <th>Operation</th>
-                  <th>Condition</th>
-                  <th>Status</th>
-                </tr>
-                <tr>
-                  <td>SAMP 100001 1</td>
-                  <td>40HC</td>
-                  <td>Discharge</td>
-                  <td>Sound</td>
-                  <td><span class="pill">Received</span></td>
-                </tr>
-                <tr>
-                  <td>SAMP 100002 7</td>
-                  <td>20GP</td>
-                  <td>Discharge</td>
-                  <td>Dented</td>
-                  <td><span class="pill">Flagged</span></td>
-                </tr>
-                <tr>
-                  <td>SAMP 100003 4</td>
-                  <td>40HC</td>
-                  <td>Loading</td>
-                  <td>Sound</td>
-                  <td><span class="pill">Pending</span></td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="irregularity" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">PortNexa Digital</div>
-            <h1>Irregularity Reporting</h1>
-            <p>
-              Operational incident and discrepancy management, from first report
-              to resolution.
-            </p>
-            <div class="cta">
-              <a class="btn" href="#contact">Request a Product Demo</a>
-            </div>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <h2>What it covers</h2>
-            <ul class="tags">
-              <li>Short-landed cargo</li>
-              <li>Over-landed cargo</li>
-              <li>Damaged containers</li>
-              <li>Missing cargo</li>
-              <li>Incorrect container information</li>
-              <li>Incident descriptions</li>
-              <li>Photo evidence</li>
-              <li>Assigned responsibility</li>
-              <li>Investigation status</li>
-              <li>Escalation workflows</li>
-              <li>Resolution tracking</li>
-              <li>Management reports</li>
-            </ul>
-            <h3 style="margin: 32px 0 10px">Register preview (sample data)</h3>
-            <div class="tw">
-              <table>
-                <tr>
-                  <th>Reference</th>
-                  <th>Type</th>
-                  <th>Assigned to</th>
-                  <th>Status</th>
-                </tr>
-                <tr>
-                  <td>SAMPLE-0001</td>
-                  <td>Damaged container</td>
-                  <td>Yard supervisor</td>
-                  <td><span class="pill">Investigating</span></td>
-                </tr>
-                <tr>
-                  <td>SAMPLE-0002</td>
-                  <td>Short-landed cargo</td>
-                  <td>Operations manager</td>
-                  <td><span class="pill">Escalated</span></td>
-                </tr>
-                <tr>
-                  <td>SAMPLE-0003</td>
-                  <td>Incorrect container info</td>
-                  <td>Documentation</td>
-                  <td><span class="pill">Resolved</span></td>
-                </tr>
-              </table>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="industries" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">Industries</div>
-            <h1>Industries We Serve</h1>
-            <p>Operations that run on shifts, schedules and containers.</p>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <div class="g">
-              <div class="c t">
-                <h3>Ports &amp; terminals</h3>
-                <p>Workforce rosters, tally and irregularity control.</p>
-              </div>
-              <div class="c t">
-                <h3>Shipping lines &amp; agencies</h3>
-                <p>Port call support and transparent reporting.</p>
-              </div>
-              <div class="c t">
-                <h3>Container depots &amp; warehouses</h3>
-                <p>Storage, tally and staff scheduling.</p>
-              </div>
-              <div class="c t">
-                <h3>Freight &amp; logistics</h3>
-                <p>Forwarding, tracking and HR for large teams.</p>
-              </div>
-              <div class="c t">
-                <h3>Marine service providers</h3>
-                <p>Coordination and records for service delivery.</p>
-              </div>
-              <div class="c t">
-                <h3>Shift-based businesses</h3>
-                <p>Security, hospitality and manufacturing teams.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="values" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">Vision &amp; Values</div>
-            <h1>What drives us</h1>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w g2">
-            <div class="c t">
-              <h3>Vision</h3>
-              <p>
-                To be East Africa’s most trusted partner for smarter, more
-                transparent port operations.
-              </p>
-            </div>
-            <div class="c t">
-              <h3>Mission</h3>
-              <p>
-                To combine hands-on marine services with practical software, so
-                every vessel, container and worker is accounted for, and every
-                problem reaches the right person quickly.
-              </p>
-            </div>
-          </div>
-          <div class="w">
-            <h2 style="margin-top: 40px">Core values</h2>
-            <div class="g">
-              <div class="c">
-                <h3>Accountability</h3>
-                <p>Every action is recorded and owned.</p>
-              </div>
-              <div class="c">
-                <h3>Integrity</h3>
-                <p>Honest reporting and clear costs.</p>
-              </div>
-              <div class="c">
-                <h3>Reliability</h3>
-                <p>We deliver what we promise.</p>
-              </div>
-              <div class="c">
-                <h3>Practical Innovation</h3>
-                <p>Tools that fit how ports work.</p>
-              </div>
-              <div class="c">
-                <h3>Safety and Welfare</h3>
-                <p>We care for crews, workers and cargo.</p>
-              </div>
-              <div class="c">
-                <h3>Partnership</h3>
-                <p>Your goals are our goals.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="contact" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">Contact</div>
-            <h1>Contact Our Team</h1>
-            <p>
-              Tell us about your vessel, your operation or your workforce, and
-              we will respond promptly.
-            </p>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w g2">
-            <div class="c t">
-              <h3>Get in touch</h3>
-              <div class="cta" style="margin-top: 14px">
-                <a
-                  class="btn"
-                  href="mailto:info@portnexa.co.ke?subject=Marine%20service%20request"
-                  >Request a Marine Service</a
-                ><a
-                  class="btn o"
-                  href="mailto:info@portnexa.co.ke?subject=Consultation%20booking"
-                  >Book a Consultation</a
-                ><a
-                  class="btn o"
-                  href="mailto:info@portnexa.co.ke?subject=Product%20demo%20request"
-                  >Request a Product Demo</a
-                ><a
-                  class="btn wa"
-                  href="https://wa.me/254708913358"
-                  rel="noopener"
-                  >Chat on WhatsApp</a
-                >
-              </div>
-            </div>
-            <div class="c deep">
-              <dl>
-                <dt>Office</dt>
-                <dd>Mombasa, Kenya</dd>
-                <dt>Telephone</dt>
-                <dd><a href="tel:+254708913358">0708 913 358</a></dd>
-                <dt>Email</dt>
-                <dd>
-                  <a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a>
-                </dd>
-                <dt>Website</dt>
-                <dd>www.portnexa.co.ke</dd>
-              </dl>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div data-page="whatsapp" hidden>
-        <div class="hero">
-          <div class="w">
-            <div class="eyebrow">WhatsApp</div>
-            <h1>Chat with PortNexa on WhatsApp</h1>
-            <p>
-              Message our team directly for marine service requests,
-              consultations and product demos. Tap a button and your message is
-              ready to send.
-            </p>
-            <div class="cta">
-              <a
-                class="btn wa"
-                href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20ask%20about%20your%20services."
-                rel="noopener"
-                >Start a chat</a
-              >
-            </div>
-          </div>
-        </div>
-        <section class="s">
-          <div class="w">
-            <h2>How can we help?</h2>
-            <div class="g">
-              <div class="c t">
-                <h3>Request a Marine Service</h3>
-                <p>
-                  Port agency, husbandry, bunkering, crew change, provisions and
-                  more.
-                </p>
-                <div class="cta">
-                  <a
-                    class="btn wa"
-                    href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20request%20a%20marine%20service.%0AVessel%3A%20%0AETA%3A%20%0AService%20needed%3A%20"
-                    rel="noopener"
-                    >Message us</a
-                  >
-                </div>
-              </div>
-              <div class="c t">
-                <h3>Book a Consultation</h3>
-                <p>Talk through your operation, workforce or vessel needs.</p>
-                <div class="cta">
-                  <a
-                    class="btn wa"
-                    href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20book%20a%20consultation."
-                    rel="noopener"
-                    >Message us</a
-                  >
-                </div>
-              </div>
-              <div class="c t">
-                <h3>Request a Product Demo</h3>
-                <p>
-                  HR &amp; Workforce, Smart Tally or Irregularity Reporting.
-                </p>
-                <div class="cta">
-                  <a
-                    class="btn wa"
-                    href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20a%20product%20demo.%0AProduct%3A%20"
-                    rel="noopener"
-                    >Message us</a
-                  >
-                </div>
-              </div>
-            </div>
-            <div class="note">
-              WhatsApp number: +254 708 913 358. Please do not send passwords,
-              ID numbers or bank details over chat.
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
-    <a
-      class="btn wa wafab"
-      href="https://wa.me/254708913358"
-      rel="noopener"
-      aria-label="Chat with PortNexa on WhatsApp"
-      >WhatsApp</a
-    >
-    <footer>
-      <div class="w">
-        © 2026 PortNexa East Africa · Mombasa, Kenya ·
-        <a href="tel:+254708913358">0708 913 358</a> ·
-        <a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a>
-      </div>
-    </footer>
-    <script>
-      (function () {
-        var pages = [].slice.call(document.querySelectorAll("[data-page]")),
-          links = [].slice.call(document.querySelectorAll("#nav a"));
-        function r() {
-          var h = location.hash.replace("#", "") || "home",
-            p =
-              pages.filter(function (x) {
-                return x.dataset.page === h;
-              })[0] || pages[0];
-          pages.forEach(function (x) {
-            x.hidden = x !== p;
-          });
-          links.forEach(function (a) {
-            if (a.getAttribute("href") === "#" + p.dataset.page) {
-              a.setAttribute("aria-current", "page");
-              a.scrollIntoView({ block: "nearest", inline: "center" });
-            } else a.removeAttribute("aria-current");
-          });
-          window.scrollTo(0, 0);
-        }
-        window.addEventListener("hashchange", r);
-        r();
-      })();
-    </script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Port Nexa East Africa | Connecting Ports • Empowering Trade</title><meta name="description" content="Port Nexa East Africa: Beyond Port Operations. An integrated port, shipping and logistics company offering maritime and port agency services, shipping and logistics, port operations, and digital solutions including the PortNexa HR Suite. Head office: Mombasa, Kenya."><meta property="og:title" content="Port Nexa East Africa"><meta property="og:description" content="Connecting Ports • Empowering Trade. Maritime services, logistics, port operations and digital solutions from Mombasa, Kenya."><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Port Nexa East Africa","telephone":"+254708913358","email":"info@portnexa.co.ke","url":"https://www.portnexa.co.ke","address":{"@type":"PostalAddress","addressLocality":"Mombasa","addressCountry":"KE"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--gold:#C9A24B;--logo:url(data:image/webp;base64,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);--bg:#F3F6F8;--surface:#fff;--ink:#062B46;--muted:#486273;--line:#CFDBE2;--accent:#087E91;--ai:#fff;--deep:#062B46;--di:#EAF4F7;--hi:#46D7D0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04192A;--surface:#0A3350;--ink:#EAF4F7;--muted:#9FBBC8;--line:#1B4966;--accent:#46D7D0;--ai:#062B46;--deep:#031321;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#04192A;--surface:#0A3350;--ink:#EAF4F7;--muted:#9FBBC8;--line:#1B4966;--accent:#46D7D0;--ai:#062B46;--deep:#031321;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Arial,sans-serif;line-height:1.12;margin:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--deep);color:var(--di)}
+.bar{display:flex;align-items:center;gap:16px;height:58px}
+.logo{font:800 20px Archivo,Arial,sans-serif;text-decoration:none;white-space:nowrap}.logo b{color:var(--hi)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{padding:8px 11px;font-size:14px;text-decoration:none;color:#B9D3DD;white-space:nowrap;border-radius:4px}
+nav a:hover,nav a[aria-current]{color:#fff;background:rgba(70,215,208,.16)}
+.btn{display:inline-block;background:var(--accent);color:var(--ai);font:700 15px Archivo,Arial,sans-serif;padding:12px 20px;border-radius:4px;text-decoration:none;border:2px solid var(--accent)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero{background:var(--deep);color:var(--di);padding:60px 0 44px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(70,215,208,.08) 60px 120px)}
+.hero h1{font-size:clamp(34px,7vw,64px);font-weight:800;max-width:17ch;letter-spacing:-.02em}
+.hero p{max-width:56ch;color:#B9D3DD;font-size:18px;margin:18px 0 0}
+.hero .btn{color:#062B46;background:var(--hi);border-color:var(--hi)}.hero .btn.o{color:#fff;background:transparent;border-color:#fff}
+.eyebrow{font:500 13px "IBM Plex Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hi);margin-bottom:12px}
+section.s{padding:52px 0}
+.alt{background:var(--surface)}
+h2{font-size:clamp(26px,4.5vw,38px);font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+h3{font-size:19px;margin-bottom:6px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px}
+.alt .c{background:var(--bg)}
+.c.t{border-top:5px solid var(--accent)}
+.c p{margin:0;color:var(--muted);font-size:15.5px}
+.c ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.ic{width:34px;height:34px;border-radius:6px;background:var(--accent);color:var(--ai);display:grid;place-items:center;font:800 15px Archivo,sans-serif;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14.5px;background:var(--surface)}
+.note{border-left:4px solid var(--accent);padding:10px 16px;background:var(--surface);color:var(--muted);font-size:15px;margin:20px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}th{background:var(--deep);color:var(--di);font-weight:500}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kp div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+.kp b{display:block;font:800 26px Archivo,sans-serif;color:var(--accent)}.kp span{font-size:13.5px;color:var(--muted)}
+.bars div{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars i{display:block;height:12px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--hi))}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:500;background:rgba(8,126,145,.15);color:var(--accent)}
+.deep{background:var(--deep);color:var(--di)}.deep .lead,.deep p{color:#B9D3DD}.deep .btn{color:#062B46;background:var(--hi);border-color:var(--hi)}.deep .btn.o{color:#fff;background:transparent;border-color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}dt{color:#9FBBC8}dd{margin:0}
+footer{background:var(--deep);color:#9FBBC8;padding:28px 0;font-size:14px}footer a{color:var(--di)}
+.wa{background:#25D366!important;border-color:#25D366!important;color:#062B46!important}
+.wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.logo{display:flex;align-items:center;gap:10px}.lg{display:block;background:#fff var(--logo) center/contain no-repeat;flex:none}.logo .lg{width:46px;height:46px;border-radius:10px}.big{width:min(340px,100%);aspect-ratio:1;border-radius:28px;justify-self:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}.hw{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}@media(max-width:760px){.hw{grid-template-columns:1fr}.big{width:240px}}.hq{font-size:16px!important;margin-top:14px!important}.hq a{color:var(--hi)}.tel{color:#fff;text-decoration:none;font:700 15px Archivo,Arial,sans-serif;white-space:nowrap}@media(max-width:640px){.tel{display:none}}
+[data-page]:not([data-page="home"]) .hero .w::before{content:"";float:right;width:88px;height:88px;border-radius:14px;margin:0 0 12px 16px;background:#fff var(--logo) center/contain no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+footer .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap}footer .w::before{content:"";width:44px;height:44px;border-radius:8px;background:#fff var(--logo) center/contain no-repeat;flex:none}
+.eyebrow::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:8px}
+.q{padding:8px 14px!important;font-size:14px!important;color:#062B46!important;background:var(--hi)!important;border-color:var(--hi)!important;white-space:nowrap}@media(max-width:700px){.q{display:none}}
+.st{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font:500 12px "IBM Plex Sans",sans-serif;background:rgba(201,162,75,.18);border:1px solid var(--gold);vertical-align:middle}
+form.f{display:grid;gap:14px;max-width:640px}form.f label{display:grid;gap:6px;font-size:14.5px;font-weight:500}form.f input,form.f select,form.f textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);width:100%}form.f [aria-invalid]{border:2px solid #C0392B}.note.err{border-left-color:#C0392B}
+.fl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}.fl p{margin:0}.c a,.lead a,.note a{color:var(--accent)}
+.c.deep{color:var(--di)}.c.deep a{color:var(--di)}
+nav.dn{display:none;overflow:visible;align-items:center;gap:2px}
+.dd{position:relative}.dd summary,.dn>a{padding:8px 11px;font-size:14px;color:#B9D3DD;cursor:pointer;list-style:none;border-radius:4px;white-space:nowrap}.dd summary::-webkit-details-marker{display:none}.dd summary::after{content:" \25BE"}
+.dd summary:hover,.dn>a:hover,.dn>a[aria-current],.dd[open] summary{color:#fff;background:rgba(70,215,208,.16)}
+.dm{position:absolute;top:100%;left:0;min-width:240px;background:var(--deep);border:1px solid #1B4966;border-radius:6px;padding:6px;display:grid;z-index:8}.dm a{padding:9px 12px;color:#B9D3DD;text-decoration:none;font-size:14px;border-radius:4px}.dm a:hover,.dm a[aria-current]{background:rgba(70,215,208,.16);color:#fff}
+.mm{margin-left:auto}.mm summary{list-style:none;cursor:pointer;color:#fff;padding:8px 14px;border:1px solid #3a6177;border-radius:4px;font-size:14px}.mm summary::-webkit-details-marker{display:none}
+.mp{position:absolute;left:0;right:0;top:58px;background:var(--deep);padding:8px 20px 20px;display:grid;gap:0;max-height:calc(100vh - 90px);overflow:auto;z-index:8}.mp a{padding:12px 4px;color:#EAF4F7;text-decoration:none;border-bottom:1px solid #1B4966}.mp a[aria-current]{color:var(--hi)}.mp b{color:var(--hi);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 2px}
+@media(min-width:1080px){nav.dn{display:flex;flex:1}.mm{display:none}}@media(max-width:1279px){.tel{display:none}}
+button.btn[disabled]{opacity:.55;cursor:not-allowed}.mm,.q{flex:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){main>[data-page]{animation:f .3s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style></head><body>
+<header><div class="w bar"><a class="logo" href="#home" aria-label="PortNexa East Africa home"><span class="lg" role="img" aria-label="PortNexa East Africa logo"></span><span>Port <b>Nexa</b> <span style="font-weight:500;font-size:14px;color:#B9D3DD">East Africa</span></span></a>
+<nav class="dn" aria-label="Main"><a href="#home">Home</a><a href="#about">About Us</a><details class="dd"><summary>Services</summary><div class="dm"><a href="#maritime">Maritime Agency</a><a href="#husbandry">Ship Husbandry</a><a href="#logistics">Shipping &amp; Logistics</a><a href="#ports">Port Operations</a></div></details><details class="dd"><summary>Digital Solutions</summary><div class="dm"><a href="#digital">Overview</a><a href="#berthwatch">BerthWatch</a><a href="#sentinel">Sentinel</a><a href="#documentation">Digital Documentation</a><a href="#portal">Client Portal</a><a href="#hr">PortNexa HR Suite</a><a href="#demo">Product Demo Centre</a></div></details><a href="#industries">Industries</a><a href="#insights">Insights</a><a href="#contact">Contact</a><a href="#demo">Client Login</a></nav><a class="btn q" href="#demo">Start Free Demo</a><details class="mm"><summary>Menu</summary><div class="mp"><a href="#demo">Start Free Demo</a><a href="#home">Home</a><a href="#about">About Us</a><b>Services</b><a href="#maritime">Maritime Agency</a><a href="#husbandry">Ship Husbandry</a><a href="#logistics">Shipping &amp; Logistics</a><a href="#ports">Port Operations</a><b>Digital Solutions</b><a href="#digital">Overview</a><a href="#berthwatch">BerthWatch</a><a href="#sentinel">Sentinel</a><a href="#documentation">Digital Documentation</a><a href="#portal">Client Portal</a><a href="#hr">PortNexa HR Suite</a><b>Company</b><a href="#industries">Industries</a><a href="#insights">Insights</a><a href="#careers">Careers</a><a href="#whatsapp">WhatsApp</a><a href="#contact">Contact</a><a href="#demo">Client Login</a></div></details><a class="tel" href="tel:+254708913358">0708 913 358</a></div></header>
+<main>
+<div data-page="home">
+<div class="hero"><div class="w hw"><div><div class="eyebrow">Connecting Maritime Operations to the Future.</div><h1>Beyond Port Operations. Connecting the Entire Maritime Ecosystem.</h1><p>Port Nexa East Africa brings together maritime agency, ship husbandry, shipping and logistics, digital maritime technology and enterprise HR solutions in one integrated company.</p><p class="hq">Head office: Mombasa, Kenya · <a href="tel:+254708913358">0708 913 358</a></p><div class="cta"><a class="btn" href="#maritime">Explore Our Services</a><a class="btn o" href="#contact">Talk to Our Team</a><a class="btn o" href="#demo">Start Free Demo</a></div></div><div class="lg big" role="img" aria-label="Port Nexa East Africa logo: Connecting Ports, Empowering Trade"></div></div></div>
+<section class="s alt"><div class="w"><h2>Integrated across the whole port call</h2><p class="lead">From the moment a vessel is planned to the moment cargo is delivered and recorded, Port Nexa coordinates each stage through one connected team and one set of records.</p><div class="g"><div class="c"><div class="ic">1</div><h3>Vessel planning &amp; arrival</h3><p>Pre-arrival planning, documentation and berth liaison. <a href="#maritime">Learn more</a></p></div><div class="c"><div class="ic">2</div><h3>Port agency &amp; husbandry</h3><p>Crew change, provisions, spares and vessel support. <a href="#maritime">Learn more</a></p></div><div class="c"><div class="ic">3</div><h3>Terminal &amp; cargo operations</h3><p>Loading and discharge monitoring, tally and stevedore coordination. <a href="#ports">Learn more</a></p></div><div class="c"><div class="ic">4</div><h3>Discrepancy &amp; incident control</h3><p>Short-landed, over-landed and damaged cargo reported with evidence. <a href="#irregularity">Learn more</a></p></div><div class="c"><div class="ic">5</div><h3>Shipping &amp; logistics</h3><p>Freight, inland transport, warehousing and customs documentation coordination. <a href="#logistics">Learn more</a></p></div><div class="c"><div class="ic">6</div><h3>Digital records &amp; workforce</h3><p>Smart Tally, reporting and the PortNexa HR Suite. <a href="#digital">Learn more</a></p></div></div><div class="note">Services that require licensed operators are provided through authorised partners where applicable. Port Nexa does not claim ownership of vessels, terminals or equipment.</div></div></section>
+<section class="s"><div class="w"><h2>Five pillars. One integrated company.</h2><p class="lead">Port Nexa East Africa is a maritime, shipping, logistics and technology company focused on efficient port operations, vessel services, cargo movement and workforce management.</p><div class="g"><div class="c t"><h3>Maritime &amp; Port Agency</h3><p>Port-call management, berth coordination and PDA/FDA. <a href="#maritime">Learn more</a></p></div><div class="c t"><h3>Ship Husbandry &amp; Marine Support</h3><p>Chandling, crew change, provisions and vessel support. <a href="#husbandry">Learn more</a></p></div><div class="c t"><h3>Shipping, Freight &amp; Logistics</h3><p>Freight, customs coordination, warehousing and distribution. <a href="#logistics">Learn more</a></p></div><div class="c t"><h3>Digital Maritime Technology</h3><p>BerthWatch, Sentinel, Documentation and Client Portal. <a href="#digital">Learn more</a></p></div><div class="c t"><h3>Enterprise HR &amp; Business Management</h3><p>The PortNexa HR Suite for shift-based organisations. <a href="#hr">Learn more</a></p></div></div></div></section>
+<section class="s alt"><div class="w"><h2>Try our software free for 48 hours</h2><p class="lead">Register once, activate any product, and explore it independently with demo data. No sales call needed.</p><div class="g"><div class="c t"><h3>PortNexa HR</h3><p>Employees, leave, payroll. <a href="#demo">Start free demo</a></p></div><div class="c t"><h3>BerthWatch</h3><p>Vessels and berths. <a href="#demo">Start free demo</a></p></div><div class="c t"><h3>Sentinel</h3><p>Cargo tally and exceptions. <a href="#demo">Start free demo</a></p></div><div class="c t"><h3>Digital Documentation</h3><p>Document control. <a href="#demo">Start free demo</a></p></div><div class="c t"><h3>Client Portal</h3><p>Requests and quotes. <a href="#demo">Start free demo</a></p></div></div><div class="cta"><a class="btn" href="#demo">Start Free Demo</a></div></div></section><section class="s alt"><div class="w"><h2>Our operating philosophy</h2><p class="lead">Eight values guide how we work.</p><ul class="tags"><li>Integrity</li><li>Reliability</li><li>Professionalism</li><li>Innovation</li><li>Safety</li><li>Accountability</li><li>Collaboration</li><li>Customer commitment</li></ul></div></section><section class="s"><div class="w"><h2>East African market identity</h2><p class="lead">Kenya is our home market. East Africa is our broader strategic market.</p><div class="g2"><div class="c t"><h3>Home base</h3><p>Kenya, with head office in Mombasa.</p></div><div class="c"><h3>Intended regional markets</h3><ul class="tags"><li>Tanzania</li><li>Uganda</li><li>Rwanda</li><li>Burundi</li><li>South Sudan</li><li>Democratic Republic of Congo</li></ul><p style="margin-top:10px">We have not yet established offices or operations outside Kenya.</p></div></div></div></section><section class="s deep"><div class="w"><h2>Looking for a dependable maritime and logistics partner?</h2><div class="cta"><a class="btn" href="#contact">Request a Quote</a><a class="btn o" href="#contact">Talk to Our Team</a></div></div></section>
+</div>
+<div data-page="demo" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Product Demo Centre</div><h1>PortNexa Product Demo Centre</h1><p>Explore any PortNexa product free for 48 hours. One account, an independent timer for each product.</p></div></div>
+<section class="s"><div class="w"><h2>Sign in</h2><div class="note"><b>Preview mode.</b> Google and email sign-in need the Supabase backend, which is not connected yet, so they are disabled. You can still try the interactive demos below. Here the 48-hour timer runs in your browser for demonstration; once the backend is live, expiry is enforced by the server clock.</div><div class="cta"><button class="btn wa" disabled aria-disabled="true">Continue with Google</button><button class="btn o" disabled aria-disabled="true">Register with email</button></div></div></section>
+<section class="s alt"><div class="w"><h2>Choose a product</h2><p class="lead">Each product has its own 48-hour timer, which starts the first time you activate it.</p><div class="g" id="dmg"></div></div></section>
+<section class="s" id="dmws" hidden><div class="w"><div class="fl"><h2 id="wn" style="margin:0"></h2><span class="st">DEMO DATA</span><span class="st" id="wt"></span></div><div class="fl" style="margin:16px 0"><label for="wr">View as role</label><select id="wr" style="font:inherit;padding:8px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></select><span id="wm" class="lead" style="margin:0"></span></div><div class="tw"><table><thead id="wh"></thead><tbody id="wb"></tbody></table></div><form id="wf" class="f" style="margin-top:16px;max-width:none"><label>New sample record<input id="wi" maxlength="40" required></label><div class="cta" style="margin:0"><button class="btn" type="submit" id="wa">Add record</button><button class="btn o" type="button" id="wx">Reset demo data</button><a class="btn" href="#contact">Request a Quotation</a></div></form><div id="wexp" class="note err" hidden>This demo has expired. Request a quotation or book a consultation to continue.</div></div></section>
+</div>
+<div data-page="about" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">About us</div><h1>About Port Nexa East Africa</h1><p>A maritime, shipping, logistics and technology company based in Mombasa, Kenya.</p></div></div>
+<section class="s"><div class="w"><h2>Company introduction</h2><p class="lead">Port Nexa East Africa is a port-integrated maritime, shipping, logistics and technology company. Our approach combines maritime industry knowledge, coordinated operational support and practical digital solutions to address the evolving needs of the shipping and logistics industry.</p><div class="g2"><div class="c t"><h3>Vision</h3><p>To become a trusted maritime, logistics and technology partner connecting East Africa to global trade.</p></div><div class="c t"><h3>Mission</h3><p>To deliver reliable maritime, logistics and digital solutions through operational excellence, innovation, accountability and customer-focused service.</p></div></div></div></section>
+<section class="s alt"><div class="w"><h2>Core values</h2><ul class="tags"><li>Integrity</li><li>Reliability</li><li>Professionalism</li><li>Innovation</li><li>Safety</li><li>Accountability</li><li>Collaboration</li><li>Customer commitment</li></ul></div></section>
+<section class="s"><div class="w"><h2>Leadership</h2><div class="g2"><div class="c t"><h3>Denis Kipkoech Kibet</h3><p><b>Founder &amp; Director.</b> Leads the company’s direction across maritime services, shipping and logistics, port operations and digital transformation.</p></div><div class="c t"><h3>Company details</h3><dl style="color:var(--muted)"><dt>Head office</dt><dd>Mombasa, Kenya</dd><dt>Telephone</dt><dd><a href="tel:+254708913358">0708 913 358</a></dd><dt>Email</dt><dd><a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a></dd><dt>Website</dt><dd>www.portnexa.co.ke</dd></dl></div></div></div></section>
+</div>
+<div data-page="maritime" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Maritime agency</div><h1>Maritime and Port Agency</h1><p>Local coordination for vessels, owners and principals calling at Mombasa.</p><div class="cta"><a class="btn" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Port agency</h2><ul class="tags"><li>Port agency services</li><li>Vessel operations</li><li>Port-call management</li><li>Berth coordination</li><li>Vessel documentation</li><li>PDA/FDA coordination</li><li>Pre-arrival planning</li><li>Arrival and departure formalities</li><li>Coordination with port stakeholders</li><li>Operational updates to principals</li></ul></div></section>
+<section class="s alt"><div class="w"><h2>Principal representation</h2><p class="lead">Port Nexa can serve as a local coordination and representation partner for shipping principals and vessel owners: one point of contact and transparent updates through each port call.</p><div class="note">Services are arranged per vessel and port call. See how we deliver them on the <a href="#husbandry">Ship Husbandry</a> page.</div></div></section>
+<section class="s deep"><div class="w"><h2>Looking for a dependable local maritime partner? Talk to Port Nexa East Africa.</h2><div class="cta"><a class="btn" href="#contact">Request a Quote</a><a class="btn o" href="#contact">Talk to Our Team</a><a class="btn o" href="#demo">Start Free Demo</a></div></div></section>
+</div>
+<div data-page="husbandry" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Ship husbandry</div><h1>Ship Husbandry and Marine Support</h1><p>Everything a vessel needs during a port call, coordinated through one team.</p><div class="cta"><a class="btn" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Husbandry services</h2><ul class="tags"><li>Ship chandling</li><li>Provisions</li><li>Marine spare parts</li><li>Crew changes</li><li>Crew transport</li><li>Medical assistance coordination</li><li>Freshwater supply coordination</li><li>Bunker supply coordination</li><li>Waste disposal coordination</li><li>Vessel repairs coordination</li></ul></div></section>
+<section class="s alt"><div class="w"><h2>How services are delivered</h2><p class="lead">Port Nexa coordinates and manages these services. Specialist or licensed work (for example repairs, waste disposal, medical care, bunkering and transport) is carried out by qualified, authorised third-party providers. We do not own vessels, bunker facilities or repair yards.</p><div class="note">We confirm with each client which services we arrange and which a named provider performs.</div></div></section>
+<section class="s deep"><div class="w"><h2>Need support for a vessel call?</h2><div class="cta"><a class="btn" href="#contact">Request a Quote</a><a class="btn o" href="#contact">Talk to Our Team</a><a class="btn o" href="#demo">Start Free Demo</a></div></div></section>
+</div>
+<div data-page="logistics" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Shipping &amp; logistics</div><h1>Shipping, Freight and Integrated Logistics</h1><p>Connected coordination for cargo moving through East Africa.</p><div class="cta"><a class="btn" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>What we coordinate</h2><ul class="tags"><li>Freight forwarding</li><li>Sea and air freight</li><li>Import and export logistics</li><li>Customs coordination</li><li>Container transportation</li><li>Warehousing</li><li>Distribution</li><li>Project cargo</li><li>Cross-border logistics</li></ul><div class="note">Services that require licensed operators (such as customs clearing, haulage and warehousing) are provided through appropriately authorised partners where applicable.</div></div></section>
+<section class="s deep"><div class="w"><h2>Tell us about your cargo.</h2><div class="cta"><a class="btn" href="#contact">Request a Quote</a><a class="btn o" href="#contact">Talk to Our Team</a><a class="btn o" href="#demo">Start Free Demo</a></div></div></section>
+</div>
+<div data-page="ports" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Port operations</div><h1>Port and Terminal Operations</h1><p>Accurate communication and timely reporting are what keep vessels and cargo moving.</p><div class="cta"><a class="btn" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Operational coordination</h2><ul class="tags"><li>Vessel operations coordination</li><li>Loading and discharge monitoring</li><li>Cargo tallying</li><li>Stevedore coordination</li><li>Container movement monitoring</li><li>Empty container coordination</li><li>Cargo documentation</li><li>Terminal and depot liaison</li><li>Operational performance reporting</li><li>Short-landed and over-landed cargo reporting</li><li>Cargo damage and discrepancy management</li><li>Evidence-based incident reporting</li></ul></div></section>
+<section class="s alt"><div class="w"><h2>Why reporting matters</h2><p class="lead">When discrepancies are recorded early, with evidence, and routed to the right person, delays shrink and accountability is clear. Our digital tools support exactly this workflow.</p><div class="c t"><h3>See the tools</h3><p><a href="#tally">Smart Tally</a> and <a href="#irregularity">Irregularity Reporting</a></p></div></div></section>
+</div>
+<div data-page="digital" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">PortNexa Digital</div><h1>Digital Maritime Technology</h1><p>Practical software for maritime, logistics, port operations and business management.</p><div class="cta"><a class="btn" href="#demo">Start Free Demo</a><a class="btn o" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Products</h2><p class="lead">Try any product free for 48 hours in the Demo Centre.</p><div class="g"><div class="c t"><h3>PortNexa HR<span class="st">Demo preview</span></h3><p>Enterprise HR: recruitment, attendance, shifts, leave, payroll and self-service. <a href="#hr">Explore</a></p></div><div class="c t"><h3>BerthWatch<span class="st">Demo preview</span></h3><p>Vessel schedules, berth monitoring and port-call milestones. <a href="#berthwatch">Explore</a></p></div><div class="c t"><h3>Sentinel<span class="st">Demo preview</span></h3><p>Cargo tally, verification and exception management. <a href="#sentinel">Explore</a></p></div><div class="c t"><h3>Digital Documentation<span class="st">Demo preview</span></h3><p>Classified, versioned, access-controlled documents. <a href="#documentation">Explore</a></p></div><div class="c t"><h3>Client Portal<span class="st">Demo preview</span></h3><p>Service requests, quotations and shipment tracking. <a href="#portal">Explore</a></p></div></div><div class="note">Product pages and demos on this site use clearly labelled demo data. The production backend is in development and not yet connected.</div></div></section>
+</div>
+<div data-page="berthwatch" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">PortNexa Digital<span class="st">Demo preview</span></div><h1>BerthWatch</h1><p>A vessel and port-call operations platform.</p><div class="cta"><a class="btn" href="#demo">Start Free Demo</a><a class="btn o" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Features</h2><ul class="tags"><li>Vessel schedules</li><li>ETA and ETD</li><li>Vessel particulars</li><li>Berth monitoring</li><li>Port-call milestones</li><li>Arrival and departure records</li><li>Cargo operations monitoring</li><li>Operational delays</li><li>Vessel turnaround</li><li>Performance dashboards</li><li>Reports</li></ul></div></section>
+</div>
+<div data-page="sentinel" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">PortNexa Digital<span class="st">Demo preview</span></div><h1>Sentinel</h1><p>Cargo monitoring and operational exception management.</p><div class="cta"><a class="btn" href="#demo">Start Free Demo</a><a class="btn o" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Features</h2><ul class="tags"><li>Tally management</li><li>Excel container uploads</li><li>Container verification</li><li>Loading and discharge monitoring</li><li>Short landing and overlanding</li><li>Cargo discrepancy identification</li><li>Damage reporting</li><li>Photographic evidence</li><li>Exception alerts</li><li>Operational reports</li></ul><div class="cta" style="margin-top:20px"><a class="btn o" href="#tally">See Smart Tally</a><a class="btn o" href="#irregularity">See Irregularity Reporting</a></div></div></section>
+</div>
+<div data-page="documentation" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">PortNexa Digital<span class="st">Demo preview</span></div><h1>PortNexa Digital Documentation</h1><p>Secure maritime and business document management.</p><div class="cta"><a class="btn" href="#demo">Start Free Demo</a><a class="btn o" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Features</h2><ul class="tags"><li>Document uploads</li><li>Document classification</li><li>Search and retrieval</li><li>Document versioning</li><li>Access permissions</li><li>Document sharing</li><li>Audit trails</li><li>Secure storage</li></ul></div></section>
+</div>
+<div data-page="portal" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">PortNexa Digital<span class="st">Demo preview</span></div><h1>PortNexa Client Portal</h1><p>One place for clients to request, track and review.</p><div class="cta"><a class="btn" href="#demo">Start Free Demo</a><a class="btn o" href="#contact">Request a Quote</a></div></div></div>
+<section class="s"><div class="w"><h2>Features</h2><ul class="tags"><li>Customer accounts</li><li>Service requests</li><li>Freight enquiries</li><li>Vessel agency requests</li><li>Ship husbandry requests</li><li>Quotation requests</li><li>Shipment tracking demonstration</li><li>Invoice viewing</li><li>Document submissions</li><li>Customer communication</li></ul></div></section>
+</div>
+<div data-page="hr" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">PortNexa HR Suite</div><h1>PortNexa HR Suite</h1><p>A comprehensive human resource management platform for ports, agencies, terminals, warehouses and logistics companies. The complete employee lifecycle in one system.</p><div class="cta"><a class="btn" href="#contact">Request a Product Demo</a></div></div></div>
+<section class="s"><div class="w"><h2>Dashboard preview</h2><p class="lead">Sample data for demonstration only.</p>
+<div class="kp"><div><b>248</b><span>Total employees</span></div><div><b>236</b><span>Active</span></div><div><b>7</b><span>New hires</span></div><div><b>3</b><span>Exits</span></div><div><b>2.1%</b><span>Absenteeism</span></div><div><b>412</b><span>Overtime hours</span></div></div>
+<div class="c"><h3>Attendance by department (sample)</h3><div class="bars"><div>Gates<i style="width:96%"></i><span>96%</span></div><div>Yard<i style="width:93%"></i><span>93%</span></div><div>Operations<i style="width:97%"></i><span>97%</span></div><div>Finance<i style="width:99%"></i><span>99%</span></div><div>Warehouse<i style="width:91%"></i><span>91%</span></div></div></div></div></section>
+<section class="s alt"><div class="w"><h2>Eleven modules</h2><div class="g">
+<div class="c t"><h3>A. Recruitment &amp; ATS</h3><ul><li>Vacancies and online applications</li><li>Candidate profiles and CVs</li><li>Pipeline, interviews, evaluation</li><li>Approvals and onboarding</li></ul></div>
+<div class="c t"><h3>B. Core HR</h3><ul><li>Employee database and digital files</li><li>Contracts, departments, designations</li><li>Reporting lines, transfers, promotions</li><li>Exits and document management</li></ul></div>
+<div class="c t"><h3>C. Attendance</h3><ul><li>Clock-in and clock-out, timesheets</li><li>Late arrivals, absenteeism, overtime</li><li>Attendance reports</li><li>Biometric integration readiness</li></ul></div>
+<div class="c t"><h3>D. Shifts &amp; Workforce</h3><ul><li>Rotational rosters, departmental scheduling</li><li>Shift swaps and approvals</li><li>Overtime allocation, duty handovers</li><li>Availability and supervisor dashboards</li></ul></div>
+<div class="c t"><h3>E. Leave</h3><ul><li>Annual, sick, maternity, paternity, emergency</li><li>Applications and approval workflows</li><li>Balances and leave calendars</li></ul></div>
+<div class="c t"><h3>F. Payroll (Kenya)</h3><ul><li>Salary structures, allowances, bonuses</li><li>Overtime, advances, loan deductions</li><li>PAYE, NSSF, SHIF, Housing Levy</li><li>Payslips and payroll reports</li></ul></div>
+<div class="c t"><h3>G. Self-Service Portal</h3><ul><li>Profile, attendance, rosters</li><li>Leave applications and payslips</li><li>HR requests, advances, loans</li><li>Company announcements</li></ul></div>
+<div class="c t"><h3>H. Performance</h3><ul><li>KPIs and targets</li><li>Appraisals and supervisor assessments</li><li>Development plans</li></ul></div>
+<div class="c t"><h3>I. Training</h3><ul><li>Training records and schedules</li><li>Certifications and skills inventory</li><li>Competency assessments</li></ul></div>
+<div class="c t"><h3>J. Loans &amp; Advances</h3><ul><li>Requests and approvals</li><li>Repayment schedules</li><li>Automatic payroll deductions and balances</li></ul></div>
+<div class="c t"><h3>K. HR Analytics</h3><ul><li>Headcount, hires, exits</li><li>Attendance and absenteeism</li><li>Payroll and overtime cost, leave use</li></ul></div></div>
+<div class="note">Statutory deductions are configurable rules with effective dates and admin controls. Rates are never hardcoded, and each client must verify them against current official guidance.</div></div></section>
+<section class="s"><div class="w"><h2>Role-based access</h2><div class="tw"><table><tr><th>Role</th><th>Scope</th></tr>
+<tr><td>Super Administrator</td><td>Manages client companies, subscriptions, administrators and platform usage</td></tr>
+<tr><td>Company Administrator</td><td>Configures one organisation, branches, departments and users</td></tr>
+<tr><td>HR Manager</td><td>Recruitment, employee records, leave, performance, training</td></tr>
+<tr><td>Payroll Officer</td><td>Salary structures, payroll runs, payslips, deductions</td></tr>
+<tr><td>Department Manager</td><td>Department approvals, rosters and reports</td></tr>
+<tr><td>Supervisor</td><td>Shift rosters, attendance and team requests</td></tr>
+<tr><td>Employee</td><td>Own profile, leave, payslips and requests</td></tr></table></div></div></section>
+</div>
+<div data-page="tally" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Sentinel module</div><h1>Smart Tally</h1><p>A digital cargo tally platform for import and export operations.</p><div class="cta"><a class="btn" href="#contact">Request a Product Demo</a></div></div></div>
+<section class="s"><div class="w"><h2>Features</h2><ul class="tags"><li>Vessel and voyage records</li><li>Container number capture</li><li>Import and export</li><li>Loading and discharge</li><li>Container condition reports</li><li>Cargo discrepancies</li><li>Photo evidence</li><li>Tally sheets</li><li>Excel import and export</li><li>Daily summaries</li></ul>
+<h3 style="margin:32px 0 10px">Tally sheet preview (sample data)</h3><div class="tw"><table><tr><th>Container</th><th>Size/Type</th><th>Operation</th><th>Condition</th><th>Status</th></tr>
+<tr><td>SAMP 100001 1</td><td>40HC</td><td>Discharge</td><td>Sound</td><td><span class="pill">Received</span></td></tr>
+<tr><td>SAMP 100002 7</td><td>20GP</td><td>Discharge</td><td>Dented</td><td><span class="pill">Flagged</span></td></tr>
+<tr><td>SAMP 100003 4</td><td>40HC</td><td>Loading</td><td>Sound</td><td><span class="pill">Pending</span></td></tr></table></div></div></section>
+</div>
+<div data-page="irregularity" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Sentinel module</div><h1>Irregularity Reporting</h1><p>Operational incident and discrepancy management, from first report to resolution.</p><div class="cta"><a class="btn" href="#contact">Request a Product Demo</a></div></div></div>
+<section class="s"><div class="w"><h2>What it covers</h2><ul class="tags"><li>Short-landed cargo</li><li>Over-landed cargo</li><li>Damaged containers</li><li>Missing cargo</li><li>Incorrect container information</li><li>Incident descriptions</li><li>Photo evidence</li><li>Assigned responsibility</li><li>Investigation status</li><li>Escalation workflows</li><li>Resolution tracking</li><li>Management reports</li></ul>
+<h3 style="margin:32px 0 10px">Register preview (sample data)</h3><div class="tw"><table><tr><th>Reference</th><th>Type</th><th>Assigned to</th><th>Status</th></tr>
+<tr><td>SAMPLE-0001</td><td>Damaged container</td><td>Yard supervisor</td><td><span class="pill">Investigating</span></td></tr>
+<tr><td>SAMPLE-0002</td><td>Short-landed cargo</td><td>Operations manager</td><td><span class="pill">Escalated</span></td></tr>
+<tr><td>SAMPLE-0003</td><td>Incorrect container info</td><td>Documentation</td><td><span class="pill">Resolved</span></td></tr></table></div></div></section>
+</div>
+<div data-page="industries" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Industries</div><h1>Industries We Serve</h1><p>Sectors Port Nexa is designed to serve, and how.</p></div></div>
+<section class="s"><div class="w"><h2></h2><div class="g"><div class="c t"><h3>Shipping lines &amp; vessel owners</h3><p>Port agency, husbandry and principal representation.</p></div><div class="c t"><h3>Port agencies</h3><p>Irregularity Reporting and the HR Suite for agency teams.</p></div><div class="c t"><h3>Ports &amp; terminals</h3><p>Tally, discrepancy reporting and shift rostering.</p></div><div class="c t"><h3>Container depots</h3><p>Container records, condition reports and workforce scheduling.</p></div><div class="c t"><h3>Freight forwarders</h3><p>Freight coordination, documentation and visibility.</p></div><div class="c t"><h3>Logistics companies</h3><p>Supply chain coordination and the HR Suite.</p></div><div class="c t"><h3>Warehousing businesses</h3><p>Storage coordination and shift-based workforce tools.</p></div><div class="c t"><h3>Marine service providers</h3><p>Operational coordination and HR management.</p></div><div class="c t"><h3>Cargo handling companies</h3><p>Tally, stevedore coordination and rosters.</p></div><div class="c t"><h3>Shift-based enterprises</h3><p>Attendance, rosters, leave and payroll in one system.</p></div></div></div></section>
+</div>
+<div data-page="insights" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Insights</div><h1>Insights and Knowledge Centre</h1><p>Perspectives on maritime, shipping, logistics and technology.</p></div></div>
+<section class="s"><div class="w"><h2>No articles published yet</h2><p class="lead">Our articles will appear here.</p><ul class="tags"><li>Maritime industry</li><li>Port operations</li><li>Shipping &amp; logistics</li><li>East African trade</li><li>Supply chain</li><li>Digital transformation</li><li>Smart ports</li><li>HR technology</li><li>Workforce management</li><li>Sustainability &amp; efficiency</li></ul><p class="lead" style="margin-top:18px">Want to hear when we publish? <a href="mailto:info@portnexa.co.ke?subject=Insights%20updates">Email us</a>.</p></div></section>
+</div>
+<div data-page="careers" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Careers</div><h1>Careers at Port Nexa East Africa</h1><p>Join a team connecting ports and empowering trade.</p></div></div>
+<section class="s"><div class="w"><h2>Current opportunities</h2><p class="lead">There are no vacancies listed right now. We welcome expressions of interest from people in maritime, logistics, port operations and technology.</p><div class="cta"><a class="btn" href="mailto:info@portnexa.co.ke?subject=Expression%20of%20interest&amp;body=Name%3A%20%0APosition%20of%20interest%3A%20%0A%0APlease%20attach%20your%20CV.">Express your interest</a><a class="btn wa" href="https://wa.me/254708913358?text=Hello%20Port%20Nexa%2C%20I%20am%20interested%20in%20working%20with%20you.">Chat on WhatsApp</a></div><div class="note">Please attach your CV to your email. Online applications will be linked to the PortNexa HR recruitment module when it is live.</div></div></section>
+</div>
+<div data-page="contact" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Contact</div><h1>Contact Our Team</h1><p>Quotations, vessel enquiries, product demos and partnerships.</p></div></div>
+<section class="s"><div class="w"><h2>Send an enquiry</h2><form class="f" id="enq" novalidate><label>Enquiry type<select name="type"><option>General enquiry</option><option>Request a quotation</option><option>Maritime service enquiry</option><option>Vessel agency enquiry</option><option>Husbandry request</option><option>Shipping and logistics enquiry</option><option>Digital solutions enquiry</option><option>HR Suite product demo request</option><option>Partnership enquiry</option></select></label><label>Your name<input name="name" autocomplete="name" required></label><label>Company (optional)<input name="company" autocomplete="organization"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Prepare enquiry</button><div id="enqs" class="note" role="status" aria-live="polite" style="margin:0">This form prepares your message. You then send it by email or WhatsApp. Nothing is stored on this website.</div><div class="cta" id="enqa" hidden style="margin:0"><a class="btn" id="enqm" href="#contact">Send by email</a><a class="btn wa" id="enqw" href="#contact" rel="noopener">Send by WhatsApp</a></div></form><div class="g2" style="margin-top:32px"><div class="c deep"><dl><dt>Head office</dt><dd>Mombasa, Kenya</dd><dt>Telephone</dt><dd><a href="tel:+254708913358">0708 913 358</a></dd><dt>Email</dt><dd><a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a></dd><dt>WhatsApp</dt><dd><a href="https://wa.me/254708913358" rel="noopener">+254 708 913 358</a></dd></dl></div></div></div></section>
+</div>
+<div data-page="whatsapp" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">WhatsApp</div><h1>Chat with PortNexa on WhatsApp</h1><p>Message our team directly for marine service requests, consultations and product demos. Tap a button and your message is ready to send.</p><div class="cta"><a class="btn wa" href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20ask%20about%20your%20services." rel="noopener">Start a chat</a></div></div></div>
+<section class="s"><div class="w"><h2>How can we help?</h2><div class="g">
+<div class="c t"><h3>Request a Marine Service</h3><p>Port agency, husbandry, bunkering, crew change, provisions and more.</p><div class="cta"><a class="btn wa" href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20request%20a%20marine%20service.%0AVessel%3A%20%0AETA%3A%20%0AService%20needed%3A%20" rel="noopener">Message us</a></div></div>
+<div class="c t"><h3>Book a Consultation</h3><p>Talk through your operation, workforce or vessel needs.</p><div class="cta"><a class="btn wa" href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20to%20book%20a%20consultation." rel="noopener">Message us</a></div></div>
+<div class="c t"><h3>Request a Product Demo</h3><p>HR &amp; Workforce, Smart Tally or Irregularity Reporting.</p><div class="cta"><a class="btn wa" href="https://wa.me/254708913358?text=Hello%20PortNexa%2C%20I%20would%20like%20a%20product%20demo.%0AProduct%3A%20" rel="noopener">Message us</a></div></div></div>
+<div class="note">WhatsApp number: +254 708 913 358. Please do not send passwords, ID numbers or bank details over chat.</div></div></section>
+</div>
+<div data-page="legal" hidden>
+<div class="hero"><div class="w"><div class="eyebrow">Legal</div><h1>Legal and Trust</h1><p>Privacy, terms, cookies, data protection and disclaimer.</p></div></div>
+<section class="s"><div class="w"><h2></h2><div class="note">Starter text. Have it reviewed by a Kenyan lawyer before relying on it.</div><h2 id="privacy">Privacy Policy</h2><p>We collect only what you choose to send us (name, contact details and message) by email, WhatsApp or telephone. We use it to respond to your enquiry. We do not sell personal data. Fonts on this site load from Google Fonts, which may receive your IP address.</p><h2 style="margin-top:28px">Terms and Conditions</h2><p>Information on this site is general and not an offer. Services are provided under written agreements agreed with each client.</p><h2 style="margin-top:28px">Cookie Policy</h2><p>This site does not set its own cookies or use advertising trackers. Third-party hosting may use technical cookies.</p><h2 style="margin-top:28px">Data Protection</h2><p>We aim to handle personal data in line with the Kenya Data Protection Act, 2019. To ask about your data, email info@portnexa.co.ke.</p><h2 style="margin-top:28px">Website Disclaimer</h2><p>Dashboards, tally sheets and registers on this site use sample data for demonstration. They are not real customers or live operations.</p></div></section>
+</div>
+</main>
+<a class="btn wa wafab" href="https://wa.me/254708913358" rel="noopener" aria-label="Chat with PortNexa on WhatsApp">WhatsApp</a>
+<footer><div class="w"><div class="fl"><p>© 2026 Port Nexa East Africa. Head office: Mombasa, Kenya.</p><p><a href="tel:+254708913358">0708 913 358</a> · <a href="mailto:info@portnexa.co.ke">info@portnexa.co.ke</a></p><p><a href="#demo">Start Free Demo</a> · <a href="#legal">Privacy, Terms, Cookies &amp; Disclaimer</a></p></div></div></footer>
+<script>
+(function(){var pages=[].slice.call(document.querySelectorAll("[data-page]")),links=[].slice.call(document.querySelectorAll(".dn a,.dm a,.mp a"));
+function r(){var h=location.hash.replace("#","")||"home",p=pages.filter(function(x){return x.dataset.page===h})[0]||pages[0];
+pages.forEach(function(x){x.hidden=x!==p});links.forEach(function(a){if(a.getAttribute("href")==="#"+p.dataset.page){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"center"})}else a.removeAttribute("aria-current")});
+var t=p.querySelector("h1");document.title=(t?t.textContent+" | ":"")+"Port Nexa East Africa";[].forEach.call(document.querySelectorAll("details.mm,details.dd"),function(d){d.open=false});window.scrollTo(0,0)}
+window.addEventListener("hashchange",r);r();
+var f=document.getElementById("enq");if(!f)return;
+f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),err=[],n=(d.get("name")||"").trim(),em=(d.get("email")||"").trim(),m=(d.get("message")||"").trim(),first=null;
+[].forEach.call(f.elements,function(x){x.removeAttribute&&x.removeAttribute("aria-invalid")});
+function bad(k,t){err.push(t);f.elements[k].setAttribute("aria-invalid","true");if(!first)first=f.elements[k]}
+if(n.length<2)bad("name","Enter your name.");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))bad("email","Enter a valid email address.");if(m.length<10)bad("message","Describe your enquiry in at least 10 characters.");
+var s=document.getElementById("enqs"),a=document.getElementById("enqa");
+if(err.length){s.textContent=err.join(" ");s.className="note err";a.hidden=true;first.focus();return}
+var t=d.get("type"),b="Name: "+n+"\nCompany: "+(d.get("company")||"")+"\nEmail: "+em+"\nPhone: "+(d.get("phone")||"")+"\n\n"+m;
+document.getElementById("enqm").href="mailto:info@portnexa.co.ke?subject="+encodeURIComponent(t)+"&body="+encodeURIComponent(b);
+document.getElementById("enqw").href="https://wa.me/254708913358?text="+encodeURIComponent(t+"\n"+b);
+s.textContent="Your enquiry is ready. Choose how to send it below. Nothing has been sent yet.";s.className="note";a.hidden=false})})();
+</script>
+<script>
+(function(){var K="pnx_demo_preview_v1",H=48*36e5,R6={},
+P={hr:{n:"PortNexa HR",d:"Employees, attendance, leave and payroll.",c:["Employee","Department","Status"],r:[["Demo Employee 1","Yard","Active"],["Demo Employee 2","Gates","Active"],["Demo Employee 3","Finance","On leave"]],nw:["Operations","Active"],ro:{"Super Administrator":1,"HR Manager":1,"Payroll Officer":0,"Department Head":0,"Supervisor":0,"Employee":0}},
+berthwatch:{n:"BerthWatch",d:"Vessel schedules, berths and port-call milestones.",c:["Vessel","ETA","Berth","Status"],r:[["Demo Vessel Alpha","Day 1 06:00","Berth A","Expected"],["Demo Vessel Bravo","Day 1 14:00","Berth B","Alongside"]],nw:["Day 2 08:00","Berth C","Expected"],ro:{"Company Administrator":1,"Operations Manager":1,"Vessel Operator":1,"Cargo Supervisor":0,"Documentation Officer":0,"Customer":0}},
+sentinel:{n:"Sentinel",d:"Cargo tally, verification and exception management.",c:["Container","Event","Status"],r:[["DEMO 000001 0","Discharged","Verified"],["DEMO 000002 7","Discharged","Damaged"]],nw:["Discharged","Pending"],ro:{"Company Administrator":1,"Operations Manager":1,"Cargo Supervisor":1,"Vessel Operator":0,"Documentation Officer":0,"Customer":0}},
+documentation:{n:"Digital Documentation",d:"Classified, versioned, access-controlled documents.",c:["Document","Class","Version"],r:[["Demo Bill of Lading.pdf","Shipping","v2"],["Demo Crew List.pdf","Crew","v1"]],nw:["General","v1"],ro:{"Company Administrator":1,"Documentation Officer":1,"Operations Manager":0,"Cargo Supervisor":0,"Vessel Operator":0,"Customer":0}},
+portal:{n:"Client Portal",d:"Service requests, quotations and shipment tracking.",c:["Request","Type","Status"],r:[["Demo Quotation 001","Quotation","Open"],["Demo Husbandry 002","Husbandry","In progress"]],nw:["Service request","Open"],ro:{"Customer":1,"Company Administrator":1,"Operations Manager":0,"Documentation Officer":0,"Cargo Supervisor":0,"Vessel Operator":0}}},
+cur=null,st=load();
+function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function rem(id){return st[id]?st[id].t+H-Date.now():null}
+function lab(id){var m=rem(id);if(m===null)return"Not activated";if(m<=0)return"Expired";var h=Math.floor(m/36e5),n=Math.floor(m%36e5/6e4);return"48-hour free demo: "+h+" hours "+n+" minutes remaining"}
+function grid(){var g=document.getElementById("dmg");if(!g)return;g.textContent="";Object.keys(P).forEach(function(id){var c=el("div",null,"c t"),m=rem(id),b=el("button",m===null?"Activate 48-hour demo":m>0?"Open demo":"View expiry options","btn");c.appendChild(el("h3",P[id].n));c.appendChild(el("p",P[id].d));var s=el("p",lab(id));s.style.fontWeight="500";c.appendChild(s);b.type="button";b.onclick=function(){if(!st[id]){st[id]={t:Date.now(),rows:JSON.parse(JSON.stringify(P[id].r))};save()}open(id)};c.appendChild(b);g.appendChild(c)})}
+function open(id){cur=id;document.getElementById("dmws").hidden=false;document.getElementById("wn").textContent=P[id].n;var r=document.getElementById("wr");r.textContent="";Object.keys(P[id].ro).forEach(function(k){r.appendChild(el("option",k))});grid();draw();document.getElementById("dmws").scrollIntoView({behavior:"smooth",block:"start"})}
+function draw(){if(!cur)return;var id=cur,d=P[id],exp=rem(id)<=0,rn=document.getElementById("wr").value,w=!exp&&d.ro[rn]===1,h=document.getElementById("wh"),b=document.getElementById("wb");
+document.getElementById("wt").textContent=lab(id);document.getElementById("wexp").hidden=!exp;
+h.textContent="";var tr=el("tr");d.c.concat(["Action"]).forEach(function(x){tr.appendChild(el("th",x))});h.appendChild(tr);
+b.textContent="";st[id].rows.forEach(function(row,i){var t=el("tr");row.forEach(function(x){t.appendChild(el("td",x))});var td=el("td"),bt=el("button","Delete","btn o");bt.type="button";bt.disabled=!w;bt.style.padding="4px 10px";bt.onclick=function(){st[id].rows.splice(i,1);save();draw()};td.appendChild(bt);t.appendChild(td);b.appendChild(t)});
+document.getElementById("wi").disabled=!w;document.getElementById("wa").disabled=!w;document.getElementById("wx").disabled=exp;
+document.getElementById("wm").textContent=exp?"Access restricted: demo expired.":w?"This role can add and delete records in the demo.":"This role is read-only in the demo. Role switching here never grants real privileges."}
+var wf=document.getElementById("wf");if(wf){wf.onsubmit=function(e){e.preventDefault();var i=document.getElementById("wi"),v=i.value.trim();if(!v||!cur||rem(cur)<=0)return;st[cur].rows.push([v].concat(P[cur].nw));save();i.value="";draw()};
+document.getElementById("wr").onchange=draw;document.getElementById("wx").onclick=function(){if(cur){st[cur].rows=JSON.parse(JSON.stringify(P[cur].r));save();draw()}};
+grid();setInterval(function(){grid();draw()},30000)}})();
+</script>
+</body></html>
